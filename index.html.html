@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIRSTSTEP — первый шаг к опыту</title>
+<style>
+:root{--bg:#f6f7fb;--card:rgba(255,255,255,.82);--tx:#161a2b;--mu:#667;--ac:#5b5bf0;--ac2:#e8e8ff;--bd:#e2e4ef;--ok:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12131c;--card:rgba(28,30,44,.78);--tx:#eceef8;--mu:#9aa0b8;--ac:#8b8bff;--ac2:#2a2c4a;--bd:#2c2f45;--ok:#4ade80;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0 2px}h1 span{color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{flex:1;padding:11px 6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:12px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--ac2);color:var(--ac)}.btn:disabled{opacity:.4;cursor:default}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:inherit;cursor:pointer}
+.opt.on{border-color:var(--ac);background:var(--ac2)}
+.bar{height:8px;background:var(--ac2);border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--ac)}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.mu{color:var(--mu);font-size:14px}.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:99px;padding:2px 10px;font-size:13px;margin-right:4px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.st b{display:block;font-size:26px;color:var(--ac)}
+input,select,textarea{width:100%;padding:11px;margin:5px 0 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+.pb{display:grid;grid-template-columns:150px 1fr 42px;gap:8px;align-items:center;font-size:14px}.pb .bar{margin:0}
+:root{--w1:#7fb5ff;--w2:#a78bfa}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--w1:#2b4fd8;--w2:#6d33c9}}
+body{background:linear-gradient(180deg,var(--bg),var(--ac2));min-height:100vh}
+.c{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.w{position:relative;z-index:2}
+.liq{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.goo{position:absolute;inset:0;filter:url(#goo);opacity:.55}
+.gtop{position:absolute;left:-5%;width:110%;top:-44px;height:90px;background:var(--w1);border-radius:50%}
+.dr{position:absolute;top:-60px;border-radius:50%;background:var(--w1);animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(0) scaleY(1)}12%{transform:translateY(40px) scaleY(1.5)}100%{transform:translateY(112vh) scaleY(1.9)}}
+.wv{position:absolute;left:-50%;width:200%;height:200%;top:86%;border-radius:42%;background:var(--w2);opacity:.35;animation:rot 20s linear infinite}
+.wv.b{top:89%;background:var(--w1);opacity:.35;animation-duration:30s;animation-direction:reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+#ld{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(180deg,#0f1b4d,#2a1a6e);color:#fff;transition:opacity .9s,transform .9s}
+#ld.out{opacity:0;transform:scale(1.08);pointer-events:none}
+#ld .btn{background:#fff;color:#2a1a6e;margin-top:14px;opacity:0;pointer-events:none;transition:opacity .5s}#ld .btn.on{opacity:1;pointer-events:auto}
+#gear{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:20;width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:20px;cursor:pointer}
+#sp{position:fixed;top:calc(60px + env(safe-area-inset-top,0px));right:10px;z-index:21;width:min(290px,calc(100vw - 20px));display:none}
+#sp.on{display:block}
+#ld{overflow:hidden}
+#ld>*:not(.ab){position:relative;z-index:1}
+.ab{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.ab.a1{width:60vmax;height:60vmax;left:-20vmax;top:-20vmax;background:#4f46e5}
+.ab.a2{width:55vmax;height:55vmax;right:-20vmax;bottom:-22vmax;background:#06b6d4;animation-duration:18s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.lt2{font-size:clamp(34px,10vw,56px);font-weight:800;letter-spacing:.06em;margin:0}
+.lt2 span{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(24px) scale(.9);animation:li .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.1s + .2s)}
+.lt2 .s2{color:#7dd3fc}
+@keyframes li{to{opacity:1;filter:none;transform:none}}
+.sb2{opacity:0;margin-top:6px;letter-spacing:.2em;font-size:13px;text-transform:uppercase;color:#c7d2fe;animation:li .9s 1.4s forwards}
+.trail{display:flex;align-items:center;gap:14px;margin:40px 0 14px;height:70px}
+.trail i{display:block;width:15px;height:28px;border-radius:50% 50% 46% 46%;background:#fff;opacity:.14;transition:opacity .35s,box-shadow .35s}
+.trail i:nth-child(odd){transform:translateY(-14px) rotate(14deg)}
+.trail i:nth-child(even){transform:translateY(14px) rotate(-14deg)}
+.trail i.on{opacity:1;box-shadow:0 0 16px 4px rgba(125,211,252,.8);animation:stp .5s}
+@keyframes stp{0%{scale:.4}60%{scale:1.35}100%{scale:1}}
+.pc{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.dr,.wv,.ab,.trail i{animation:none}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}.chip{white-space:nowrap;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.av{width:72px;height:72px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700}.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--tx);color:var(--bg);padding:11px 18px;border-radius:12px;z-index:70;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media print{.liq,#ld,#gear,#sp,.tabs,.chips,.noprint,h1,.sub,#toast{display:none!important}body{background:#fff;color:#000}.c{background:#fff;backdrop-filter:none}}
+.w>h1,.w>.sub,#tabs{display:none}img.av{object-fit:cover}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.gr .c{margin:0}
+.btn,.chip,.opt{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,border-color .25s,color .25s,filter .2s}
+.btn{background:linear-gradient(135deg,var(--ac) 0%,#9b6bff 55%,#22d3ee 130%);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:inherit;font-weight:700;letter-spacing:.01em;cursor:pointer;box-shadow:0 8px 20px -8px var(--ac),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px var(--ac),inset 0 1px 0 rgba(255,255,255,.4);filter:saturate(1.15)}
+.btn:active{transform:translateY(0) scale(.95);box-shadow:0 3px 10px -4px var(--ac)}
+.btn.g{background:transparent;color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}
+.btn.g:hover{background:var(--ac2)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;filter:none}
+.btn.g:disabled{box-shadow:inset 0 0 0 1.5px var(--ac)}
+.chip:hover{transform:translateY(-1px);border-color:var(--ac)}.chip:active{transform:scale(.94)}
+.chip.on{background:linear-gradient(135deg,var(--ac),#9b6bff);box-shadow:0 6px 14px -6px var(--ac)}
+.opt{border-radius:16px;border-width:1.5px;padding:14px 44px 14px 16px}.opt:hover{transform:translateX(4px);border-color:var(--ac)}.opt:active{transform:scale(.98)}
+.opt.on{background:linear-gradient(135deg,var(--ac2),transparent);border-color:var(--ac);animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+.opt.on:after{content:"✓";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--ac);font-weight:800}
+@keyframes pop{50%{transform:scale(1.025)}}
+#gear{transition:transform .25s}#gear:hover{transform:rotate(60deg)}#gear:active{transform:scale(.88)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.3;pointer-events:none;transform:scale(0);animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+#app.in>*{animation:pin .5s cubic-bezier(.2,.8,.2,1) both}
+#app.in>:nth-child(2){animation-delay:.05s}#app.in>:nth-child(3){animation-delay:.1s}#app.in>:nth-child(4){animation-delay:.15s}#app.in>:nth-child(n+5){animation-delay:.2s}
+@keyframes pin{from{opacity:0;transform:translateY(16px) scale(.985)}}
+#app.in .bar i{animation:grow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.c{transition:box-shadow .25s,border-color .25s}.c:hover{border-color:var(--ac)}
+.dr,.wv{will-change:transform}body.hid .liq *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#app.in>*,#app.in .bar i,.rip,.opt.on{animation:none}.btn,.chip,.opt{transition:none}}
+html{scroll-behavior:smooth}
+.chip{flex:0 0 auto;scroll-snap-align:start}
+.chips{scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding-right:8px}.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible;padding-right:0}
+#app{transition:opacity .15s ease,transform .15s ease}
+#app.out{opacity:0;transform:translateY(-8px)}
+#gear{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:14px;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+#sp{top:auto;bottom:calc(66px + env(safe-area-inset-bottom,0px));right:14px}
+#toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media(max-width:480px){.chip{padding:8px 12px;font-size:13.5px}}
+:root[data-palette="sea"]{--bg:#F4EBDB;--card:#fff9ed;--tx:#2C4A52;--mu:#435c5e;--ac:#2C4A52;--ac2:#e3e7df;--bd:#8E9B97;--accent-secondary:#537072;--w1:#537072;--w2:#8E9B97}
+:root[data-palette="berry"]{--bg:#F4E1D2;--card:#fff4eb;--tx:#5E3A4D;--mu:#694253;--ac:#5E3A4D;--ac2:#f5d5d9;--bd:#C77486;--accent-secondary:#a55066;--w1:#C77486;--w2:#5E3A4D}
+:root[data-palette="olive"]{--bg:#F7F4D5;--card:#fffdeb;--tx:#0A3323;--mu:#3e5538;--ac:#0A3323;--ac2:#e4e9c5;--bd:#839958;--accent-secondary:#48642e;--w1:#839958;--w2:#0A3323}
+:root[data-palette]:not([data-palette="space"]){color-scheme:light}
+[data-palette]:not([data-palette="space"]) :is(.btn:not(.g),.chip.on,#ld){background:linear-gradient(135deg,var(--ac),var(--accent-secondary))}
+[data-palette]:not([data-palette="space"]) #ld .btn{background:var(--card);color:var(--tx)}
+[data-palette]:not([data-palette="space"]) #ld :is(.sb2,#lt,.pc,.lt2 .s2){color:var(--bg)!important}
+[data-palette]:not([data-palette="space"]) #ld .ab{background:var(--w1)}
+#sp{
+  width:min(372px,calc(100vw - 28px));max-height:calc(100dvh - 92px);
+  padding:18px;margin:0;overflow:auto;border-radius:22px;
+  background:color-mix(in srgb,var(--card) 78%,var(--bg));
+  box-shadow:0 18px 56px rgba(0,0,0,.28);
+}
+.fs-settings-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.fs-settings-header h2{margin:0;font-size:19px}
+.fs-settings-close,.fs-choice{
+  appearance:none;border:1px solid var(--bd);background:var(--card);
+  color:var(--tx);font:inherit;cursor:pointer;
+}
+.fs-settings-close{width:40px;height:40px;border-radius:13px;font-size:23px;line-height:1}
+.fs-settings fieldset{min-width:0;padding:0;border:0;margin:0}
+.fs-settings fieldset+fieldset{margin-top:16px}
+.fs-settings legend{padding:0;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--mu)}
+.fs-theme-grid,.fs-language-grid{display:grid;gap:8px}
+.fs-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fs-language-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fs-choice{
+  min-width:0;min-height:44px;border-radius:13px;padding:8px;font-size:13px;
+  font-weight:650;line-height:1.25;transition:background .18s,border-color .18s;
+}
+.fs-choice[aria-pressed="true"]{border-color:var(--ac);background:var(--ac2)}
+.fs-choice:hover,.fs-settings-close:hover{border-color:var(--ac)}
+.fs-settings :focus-visible,.fs-settings-close:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fs-theme{display:grid;gap:7px;text-align:left}
+.fs-swatch{height:32px;display:flex;position:relative;border-radius:8px;overflow:hidden}
+.fs-swatch i{flex:1}
+.fs-theme[aria-pressed="true"] .fs-swatch::after{
+  content:"✓";position:absolute;right:4px;top:4px;display:grid;place-items:center;
+  width:24px;height:24px;border-radius:50%;background:#fff;color:#182036;font-size:14px;
+}
+@media(max-width:350px){#sp{padding:14px}.fs-choice{padding:7px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.fs-choice{transition:none}}
+.preserve{white-space:pre-wrap;overflow-wrap:anywhere}
+.fs-chat{padding:0;overflow:hidden;border-radius:22px}
+.fs-chat-top,.fs-chat-peer{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--bd)}
+.fs-chat-top h2{font-size:19px;margin:0}
+.fs-chat-top p,.fs-chat-peer p{margin:2px 0 0}
+.fs-chat-icon,.fs-chat-avatar{
+  display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px;
+  color:var(--ac);background:var(--ac2);font-weight:750;font-size:16px;
+}
+.fs-chat-layout{display:grid;grid-template-columns:minmax(156px,29%) minmax(0,1fr)}
+.fs-chat-dialogs{min-width:0;padding:8px;border-right:1px solid var(--bd);max-height:610px;overflow:auto}
+.fs-chat-dialog{
+  appearance:none;display:flex;align-items:center;gap:8px;text-align:left;width:100%;
+  min-height:54px;margin:0 0 4px;padding:7px;border:1px solid transparent;border-radius:12px;
+  background:transparent;color:var(--tx);cursor:pointer;font:inherit;
+}
+.fs-chat-dialog:hover,.fs-chat-dialog[aria-current="true"]{background:var(--ac2);border-color:var(--bd)}
+.fs-chat-dialog[aria-current="true"]{border-color:var(--ac)}
+.fs-chat-dialog .fs-chat-avatar{width:32px;height:32px;border-radius:10px;font-size:13px}
+.fs-chat-dialog-copy,.fs-chat-peer-copy{min-width:0}
+.fs-chat-dialog-copy :is(b,small){display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fs-chat-dialog-copy b{font-size:13px}
+.fs-chat-dialog-copy small{font-size:11px;color:var(--mu);margin-top:3px}
+.fs-chat-pane{min-width:0}
+.fs-chat-peer-copy p{overflow-wrap:anywhere}
+.fs-thread{
+  display:flex;flex-direction:column;gap:12px;overflow:auto;
+  height:clamp(250px,43vh,470px);padding:16px;
+  background-color:color-mix(in srgb,var(--bg) 65%,var(--card));
+  background-image:radial-gradient(color-mix(in srgb,var(--ac) 19%,transparent) 1px,transparent 1px);
+  background-size:18px 18px;
+}
+.fs-bubble{align-self:flex-start;max-width:87%;padding:9px 12px;border:1px solid var(--bd);border-radius:15px 15px 15px 4px;background:var(--card);font-size:14px}
+.fs-bubble.mine{align-self:flex-end;border-radius:15px 15px 4px 15px;background:var(--ac2);border-color:color-mix(in srgb,var(--ac) 38%,var(--bd))}
+.fs-bubble-meta{display:flex;justify-content:space-between;gap:14px;color:var(--mu);font-size:11px;margin-bottom:3px}
+.fs-bubble-meta time{white-space:nowrap}
+.fs-chat-empty{
+  margin:auto;max-width:280px;text-align:center;padding:18px 16px;border-radius:18px;
+  background:var(--card);border:1px solid var(--bd);
+}
+.fs-chat-empty .fs-chat-icon{margin:0 auto 8px}
+.fs-chat-empty p{margin:5px 0 0;font-size:13px}
+.fs-chat-compose{display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid var(--bd)}
+.fs-chat-compose textarea{flex:1;min-width:0;min-height:44px;max-height:120px;margin:0;resize:vertical}
+.fs-chat-compose .btn{flex:none;padding:10px 13px;min-height:44px;display:flex;align-items:center;gap:6px;font-size:13px}
+.fs-chat-compose svg{width:16px;height:16px}
+.fs-chat :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(max-width:570px){
+  .fs-chat-layout{grid-template-columns:1fr}
+  .fs-chat-dialogs{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--bd)}
+  .fs-chat-dialog{width:auto;max-width:210px;flex:none;margin:0 5px 0 0}
+  .fs-chat-top,.fs-chat-peer{padding:11px 12px}
+  .fs-thread{height:clamp(220px,40vh,360px);padding:12px}
+}
+.fs-message{padding:10px 14px;margin:7px 0;border:1px solid var(--bd);border-radius:12px}
+.fs-message.mine{background:var(--ac2)}
+.fs-resume{padding:10px 0;border-top:1px solid var(--bd)}
+.fs-resume summary{cursor:pointer;padding:5px 0}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
+<div class="liq" aria-hidden="true"><div class="goo" id="goo"><div class="gtop"></div></div><div class="wv"></div><div class="wv b"></div></div>
+<div id="ld"><div class="ab a1"></div><div class="ab a2"></div><h1 class="lt2" aria-label="FIRSTSTEP"><span style="--i:0">F</span><span style="--i:1">I</span><span style="--i:2">R</span><span style="--i:3">S</span><span style="--i:4">T</span><span class="s2" style="--i:5">S</span><span class="s2" style="--i:6">T</span><span class="s2" style="--i:7">E</span><span class="s2" style="--i:8">P</span></h1><div class="sb2">Первый шаг к опыту</div><div class="trail" id="tr"></div><div class="pc" id="lp">0%</div><div style="color:#c7d2fe;min-height:24px" id="lt">Загрузка…</div><button class="btn" id="lgo">Открыть FIRSTSTEP</button></div>
+<div id="toast" role="status"></div>
+<button id="gear" aria-expanded="false" aria-label="Настройки" title="Настройки">⚙️</button>
+<section id="sp" class="c" aria-labelledby="sp-title"></section>
+<div class="w">
+<h1>FIRST<span>STEP</span></h1>
+<p class="sub">Первый шаг к опыту: реальные микро-задачи вместо «требуется опыт 2 года».</p>
+<div class="tabs" id="tabs"></div>
+<div id="app"></div>
+</div>
+<script>
+const P={
+D:{n:'Junior Developer',e:'💻',d:'Вам интересны технологии и решение сложных задач.',w:['Вам интересны технологии и исследования.','Вы любите решать сложные логические задачи.','Вам комфортно работать самостоятельно и сосредоточенно.','У вас есть тяга к созданию сайтов и приложений.']},
+G:{n:'UI/UX Designer',e:'🎨',d:'У вас сильное визуальное мышление и тяга к творчеству.',w:['Вам нравится создавать что-то новое.','Вы цените творческую и свободную среду.','У вас есть навыки в графике или монтаже.','Вам ближе идеи и образы, чем рутина.']},
+M:{n:'Marketing Specialist',e:'📣',d:'Вы умеете придумывать идеи и доносить их до людей.',w:['Вам нравится общаться с людьми.','Вы проявляете творческий подход.','Вам интересны бизнес и реклама.','Вы умеете работать в команде.']},
+A:{n:'Business Analyst',e:'📊',d:'Вы любите находить закономерности и опираться на факты.',w:['Вы любите работать с цифрами и информацией.','Вы решаете задачи через анализ и логику.','Вам важны детали и точность.','Вам интересны бизнес-процессы и исследования.']},
+P:{n:'Project Manager',e:'🧭',d:'Вы организуете людей и доводите дела до результата.',w:['Вам нравится организовывать работу.','Вы часто берёте на себя роль лидера.','Вы привыкли заранее планировать задачи.','Вам интересны управление и командная работа.']},
+H:{n:'HR Specialist',e:'🤝',d:'Вы эмпатичны, общительны и умеете выстраивать отношения.',w:['Вам легко общаться и помогать людям.','Вы умеете объяснять и обучать других.','Вы хорошо чувствуете команду.','Вам интересны люди и развитие персонала.']},
+F:{n:'Financial Analyst',e:'💰',d:'Вам близки точность, расчёты и финансовое мышление.',w:['Вам нравятся цифры и расчёты.','Вы цените стабильность и ясные правила.','Вас интересуют финансы и экономика.','Вы внимательны к деталям.']}};
+const SEC=['Информация о студенте','Свободное время и график','Навыки и способности','Личность и рабочий характер','Карьерные предпочтения'];
+const Q=[
+['На каком курсе ты учишься?','s',[['1 курс',''],['2 курс',''],['3 курс',''],['4 курс',''],['Выпускник',''],['Другое','']]],
+['На каком факультете или специальности ты обучаешься?','s',[['Экономика','A1F1'],['IT','D2'],['Финансы','F2'],['Маркетинг','M2'],['Менеджмент','P2'],['Юриспруденция','H1'],['Дизайн','G2'],['Другое','']]],
+['Какую сферу ты рассматриваешь для будущей работы?','s',[['IT и технологии','D2'],['Бизнес и предпринимательство','P1A1'],['Финансы и экономика','F2'],['Маркетинг и реклама','M2'],['Дизайн и творчество','G2'],['Образование','H1'],['Медицина','H1'],['Пока не определился(-ась)','']]],
+['В каком формате ты предпочитаешь работать?','s',[['Удалённо',''],['В офисе',''],['Гибридно',''],['Без разницы','']]],
+['В какие дни ты свободен(-на) для работы?','m',[['Пн',''],['Вт',''],['Ср',''],['Чт',''],['Пт',''],['Сб',''],['Вс','']]],
+['В какое время тебе удобнее работать?','s',[['Утром (08:00–12:00)',''],['Днём (12:00–17:00)',''],['Вечером (17:00–22:00)',''],['Ночью',''],['График не важен','']]],
+['Сколько часов в день ты готов(-а) уделять работе?','s',[['1–2 часа',''],['3–4 часа',''],['5–6 часов',''],['Более 6 часов','']]],
+['Сколько дней в неделю ты готов(-а) работать?','s',[['1–2 дня',''],['3–4 дня',''],['5 дней',''],['6–7 дней','']]],
+['Что для тебя сейчас наиболее важно?','s',[['Получить первый опыт',''],['Заработать деньги',''],['Получить профессиональные навыки',''],['Найти стажировку',''],['Подготовиться к будущей карьере',''],['Всё перечисленное','']]],
+['Какие навыки у тебя уже есть?','m',[['Microsoft Excel','A1F1'],['PowerPoint','P1M1'],['Word',''],['Программирование','D2'],['Графический дизайн','G2'],['Видеомонтаж','G1M1'],['Социальные сети','M2'],['Копирайтинг','M2'],['Анализ данных','A2'],['Продажи','M1H1'],['Организация мероприятий','P2H1'],['Другое','']]],
+['Как ты оцениваешь свои компьютерные навыки?','s',[['Начальный уровень',''],['Средний уровень','D1'],['Продвинутый уровень','D2']]],
+['Какими языками ты владеешь?','m',[['Английский',''],['Русский',''],['Узбекский',''],['Другие языки','']]],
+['Что у тебя получается лучше всего?','s',[['Работать с цифрами и информацией','A2F1'],['Общаться с людьми','H2M1'],['Создавать что-то новое','G2M1'],['Решать сложные задачи','D2A1'],['Организовывать работу','P2'],['Объяснять и обучать других','H2']]],
+['Есть ли у тебя опыт проектов, конкурсов или волонтёрства?','s',[['Да, участвовал(-а) в нескольких проектах',''],['Да, был опыт волонтёрства',''],['Только университетские проекты',''],['Нет, пока нет опыта','']]],
+['Какой тип работы тебе больше нравится?','s',[['Индивидуальная работа',''],['Работа в команде',''],['Сочетание обоих','']]],
+['Как ты обычно решаешь сложные задачи?','s',[['Анализирую информацию и ищу логику','A2D1F1'],['Обращаюсь за советом','H1P1'],['Пробую разные решения','G1M1D1'],['Сначала составляю подробный план','P2F1']]],
+['Что тебе ближе?','s',[['Точность, цифры и расчёты','F2A1'],['Общение и взаимодействие с людьми','H2M1'],['Творчество и новые идеи','G2M1'],['Технологии и исследования','D2A1'],['Управление и организация','P2']]],
+['Как ты относишься к новым и незнакомым задачам?','s',[['Люблю пробовать новое','G1M1'],['Сначала изучаю информацию','A1D1'],['Предпочитаю знакомые задачи','F1'],['Мне комфортно с наставником','H1']]],
+['Какую роль ты чаще занимаешь в команде?','s',[['Лидер и организатор','P2'],['Аналитик','A2F1'],['Генератор идей','G1M2'],['Исполнитель','D1F1'],['Коммуникатор','H2M1']]],
+['Как ты относишься к дедлайнам?','s',[['Заканчиваю заранее',''],['Обычно успеваю вовремя',''],['Лучше работаю под давлением',''],['Иногда бывают трудности','']]],
+['Какая рабочая среда тебе больше нравится?','s',[['Спокойная и организованная','A1F1'],['Активная и динамичная','M1P1H1'],['Творческая и свободная','G2M1'],['Структурированная, с чёткими задачами','P1F1D1']]],
+['Что для тебя важнее всего в будущей работе?','s',[['Высокая зарплата','F1M1'],['Карьерный рост','P1'],['Стабильность','F1A1'],['Возможность развиваться','D1'],['Интересные задачи','G1D1'],['Гибкий график','']]],
+['Какую задачу ты бы выбрал(-а)?','s',[['Разработать бизнес-стратегию компании','P2A1'],['Создать рекламную кампанию','M2'],['Проанализировать финансовые данные','F2A1'],['Разработать сайт или приложение','D2'],['Создать визуальный дизайн','G2'],['Организовать работу команды','P2H1']]],
+['Готов(-а) ли ты выполнять практические задания ради опыта?','s',[['Да, с удовольствием',''],['Да, если задания оплачиваются',''],['Да, если есть наставник',''],['Пока не уверен(-а)','']]],
+['В какой сфере хотел(-а) бы работать через три года?','s',[['IT и программирование','D2'],['Финансы и банковское дело','F2'],['Маркетинг и PR','M2'],['Бизнес и менеджмент','P2A1'],['Дизайн и творчество','G2'],['Аналитика и исследования','A2'],['HR и управление персоналом','H2'],['Пока не знаю','']]]
+];
+const S={view:'land',am:'in',rr:'student',cand:0,tab:'student',i:0,ans:[],done:false,res:null,started:false,sec:{student:'home',employer:'home',university:'home'},cat:'Все',q:'',open:0};
+const $=s=>document.querySelector(s);
+const TABS=[['university','🎓 Университет'],['student','🧑‍🎓 Студент'],['employer','🏢 Работодатель']];
+function tabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" onclick="S.tab='${k}';draw()">${l}</button>`).join('')}
+function score(){const s={},mx={};Object.keys(P).forEach(k=>{s[k]=0;mx[k]=0});
+Q.forEach((q,i)=>{Object.keys(P).forEach(k=>{const ws=q[2].map(o=>{const m=o[0]&&o[1].match(new RegExp(k+'(\\d)'));return m?+m[1]:0}).sort((a,b)=>b-a);mx[k]+=q[1]==='m'?ws.slice(0,3).reduce((x,y)=>x+y,0):ws[0]});
+const a=S.ans[i];if(a==null)return;(Array.isArray(a)?a:[a]).forEach(j=>{for(const m of q[2][j][1].matchAll(/([A-Z])(\d)/g))s[m[1]]+=+m[2]})});
+return Object.keys(P).map(k=>[k,Math.min(98,Math.round(100*s[k]/(mx[k]*.6||1)))]).sort((a,b)=>b[1]-a[1])}
+function quiz(){
+if(S.done){const r=S.res,top=r[0][0],p=P[top];
+const days=(S.ans[4]||[]).map(j=>Q[4][2][j][0]).join(', ')||'не указано';
+const hrs=(S.ans[6]!=null?Q[6][2][S.ans[6]][0]:'—')+' в день, '+(S.ans[7]!=null?Q[7][2][S.ans[7]][0]:'—')+' в неделю';
+const tasks=DB.pr.filter(t=>r.slice(0,3).some(x=>x[0]===t.p));
+return `<div class="c"><div class="mu">Твой профиль готов · Career Match</div><h2 style="margin:4px 0">${p.e} ${p.n}</h2><div style="font-size:34px;font-weight:700;color:var(--ac)">${r[0][1]}%</div><div class="mu">совпадение с твоими интересами и навыками</div><p>${p.d}</p>
+<b>Почему тебе подходит эта профессия?</b><ul>${p.w.map(x=>`<li>${x}</li>`).join('')}</ul>
+<div class="mu">Свободные дни: ${days}<br>Загрузка: ${hrs}</div></div>
+<div class="c"><b>Топ-3 подходящих профессии</b><br><br>${r.slice(0,3).map(([k,v])=>`<div class="pb"><span>${P[k].e} ${P[k].n}</span><div class="bar"><i style="width:${v}%"></i></div><span>${v}%</span></div>`).join('')}<div class="mu">Остальные: ${r.slice(3).map(([k,v])=>P[k].n+' '+v+'%').join(', ')}</div></div>
+<div class="c"><b>Твои следующие шаги</b><ol><li>Пройти тест по направлению «${p.n}».</li><li>Выполнить первый практический проект.</li><li>Добавить результат в Skill Passport.</li><li>Найти подходящую стажировку.</li></ol></div>
+<div class="c"><b>Микро-задачи под твой профиль и график</b>${tasks.map(taskCard).join('')}</div>
+<button class="btn g" onclick="S.done=false;S.i=0;S.ans=[];S.res=null;S.started=false;draw()">Пройти заново</button>`}
+if(!S.started){return `<div class="c"><h2 style="margin-top:0">Career Profile Test</h2><p>${Q.length} вопросов в 5 разделах: о тебе, свободном времени, навыках, характере и карьерных целях. В конце ты получишь топ-3 профессии с объяснением и реальные микро-задачи.</p><button class="btn" onclick="S.started=true;draw()">Начать тест</button></div>`}
+const q=Q[S.i],a=S.ans[S.i],m=q[1]==='m',pct=Math.round(S.i/Q.length*100);
+const st=S.i<4?0:S.i<9?1:S.i<14?2:S.i<20?3:4;
+const ready=m?(a&&a.length):a!=null;
+return `<div class="c"><div class="row mu"><span>Шаг ${st+1} из 5 · ${SEC[st]}</span><span>${S.i+1}/${Q.length}</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+<h3 style="margin:0 0 6px">${q[0]}</h3>${m?'<div class="mu">Можно выбрать несколько вариантов</div>':''}
+${q[2].map((o,j)=>`<button class="opt ${(m?(a||[]).includes(j):a===j)?'on':''}" onclick="pick(${j})">${o[0]}</button>`).join('')}
+<div class="row" style="margin-top:12px"><button class="btn g" ${S.i?'':'disabled'} onclick="S.i--;draw()">Назад</button>
+<button class="btn" ${ready?'':'disabled'} onclick="next()">${S.i===Q.length-1?'Показать результат':'Продолжить'}</button></div></div>`}
+function pick(j){const m=Q[S.i][1]==='m';if(m){const a=S.ans[S.i]||[];S.ans[S.i]=a.includes(j)?a.filter(x=>x!==j):[...a,j]}else S.ans[S.i]=j;draw()}
+function next(){if(S.i===Q.length-1){S.res=score();S.done=true}else S.i++;draw()}
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS=['IT','Маркетинг','Финансы','Экономика','Дизайн','Менеджмент','Другое'];
+const CP={IT:'D',Дизайн:'G',Маркетинг:'M',Экономика:'A',Менеджмент:'P',Финансы:'F',Другое:'H'};
+const KEY='firststep_v1';
+const mk=(id,c,t,cat,d,sk,days,ty,h)=>({id,c,t,cat,p:CP[cat],d,sk,days,ty,h});
+function seed(){return{prof:{name:'Студент (демо)',uni:'Ташкентский университет',major:'Менеджмент',course:'2 курс',skills:['Excel','Коммуникация']},
+pr:[mk(1,'Студия «Пиксель»','Баннеры для соцсетей (3 шт.)','Дизайн','Подготовьте три баннера для запуска коллекции: единый стиль, размеры под Instagram и Telegram.',['Figma','Canva','Композиция'],5,'Оплачиваемое',4),
+mk(2,'ИТ-компания «Вектор»','Вёрстка лендинга по макету','IT','Сверстайте адаптивную страницу по готовому макету без фреймворков.',['HTML','CSS','Адаптивность'],7,'Учебное',8),
+mk(3,'Кофейня «Зерно»','Контент-план на 2 недели','Маркетинг','Составьте план публикаций для соцсетей кофейни: темы, форматы, время выхода.',['SMM','Копирайтинг'],7,'Неоплачиваемое',5),
+mk(4,'Сеть «Магнит+»','Разбор продаж в Excel','Экономика','Найдите причины падения продаж по выгрузке за квартал и оформите выводы.',['Excel','Анализ данных'],5,'Оплачиваемое',6),
+mk(5,'Стартап «Орбита»','Организация онлайн-встречи','Менеджмент','Спланируйте и проведите онлайн-встречу на 30 человек: повестка, приглашения, итоги.',['Планирование','Коммуникация'],4,'Учебное',4),
+mk(6,'Агентство «Кадры»','Скрининг 20 резюме','Другое','Отберите кандидатов по критериям вакансии и подготовьте короткий отчёт.',['Коммуникация','Внимательность'],3,'Неоплачиваемое',3),
+mk(7,'Бухгалтерия «Баланс»','Финансовая модель для кофейни','Финансы','Постройте модель доходов и расходов на год с тремя сценариями.',['Excel','Финансовый анализ'],6,'Оплачиваемое',6)],
+apps:[{id:1,pid:4,who:'Алия К.',st:'active',work:'otchet.xlsx'},{id:2,pid:3,who:'Тимур Р.',st:'pending'},{id:3,pid:1,who:'Дина С.',st:'done',work:'banners.zip',gr:5,cm:'Отличная работа, всё в срок!',sk:['Figma','Canva','Композиция']}]}}
+let DB=null;try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB||!DB.pr||!DB.apps||!DB.prof)DB=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('Не хватает места в хранилище браузера')}};
+const pr=id=>DB.pr.find(p=>p.id===id),me=()=>DB.apps.filter(a=>a.me),
+conf=()=>[...new Set(me().filter(a=>a.st==='done').flatMap(a=>a.sk||[]))];
+function toast(m){const t=$('#toast');t.textContent=tr(m);t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)}
+function chips(list,role){return `<div class="chips noprint">${list.map(([k,l])=>`<button class="chip ${S.sec[role]===k?'on':''}" onclick="S.sec.${role}='${k}';S.open=0;S.cand=0;draw()">${l}</button>`).join('')}</div>`}
+const tg=a=>a.map(s=>`<span class="tag">${s}</span>`).join('');
+const taskCard=t=>`<div style="padding:12px 0;border-top:1px solid var(--bd)"><div class="row"><b>${t.t}</b><span class="tag">${t.cat}</span></div><div class="mu">${t.c} · ${t.days} дн. · ${t.ty}</div><div style="margin:6px 0">${tg(t.sk)}</div><button class="btn g" onclick="go(${t.id})">Подробнее</button></div>`;
+function go(id){S.tab='student';S.sec.student='find';S.open=id;draw()}
+function list(){const q=(S.q||'').toLowerCase();return DB.pr.filter(t=>(S.cat==='Все'||t.cat===S.cat)&&[t.t,t.c,t.d,...t.sk].some(field=>field.toLowerCase().includes(q)||tr(field).toLowerCase().includes(q)))}
+function fl(){$('#fl').innerHTML=list().map(taskCard).join('')||'<p class="mu">Ничего не найдено</p>';translate($('#fl'))}
+function apply(id){if(me().some(a=>a.pid===id))return;DB.apps.push({id:Date.now(),pid:id,me:1,who:DB.prof.name,st:'pending'});S.thread=DB.apps.at(-1).id;save();toast('Отклик отправлен работодателю');draw()}
+function addSk(){const v=E($('#ns').value.trim());if(!v){toast('Введите название навыка');return}if(!DB.prof.skills.includes(v))DB.prof.skills.push(v);save();draw()}
+function saveProf(){['name','uni','major','course'].forEach(k=>{const v=$('#p_'+k).value.trim();if(v)DB.prof[k]=E(v)});save();toast('Профиль сохранён');draw()}
+function pdf(){toast('Открывается печать: выберите «Сохранить как PDF»');setTimeout(()=>window.print(),400)}
+function student(){const sec=S.sec.student,m=me(),done=m.filter(a=>a.st==='done'),cs=conf();
+const nav=chips([['home','Главная'],['find','Найти работу'],['mine','Мои проекты'],['skills','Мои навыки'],['passport','Skill Passport'],['quiz','Тест профессии'],['messages','Сообщения'],['set','Настройки']],'student');
+if(sec==='messages')return nav+messages('student');
+if(sec==='set'&&S.settings)return nav+studentSettings();
+if(sec==='quiz')return nav+quiz();
+if(sec==='home'){const act=m.filter(a=>a.st==='active'),pct=Math.min(100,done.length*25+cs.length*5);
+return nav+`<div class="g3" style="margin-bottom:12px"><div class="c st"><b>${done.length}</b><span class="mu">проектов</span></div><div class="c st"><b>${cs.length}</b><span class="mu">навыков подтверждено</span></div><div class="c st"><b>${act.length}</b><span class="mu">в работе</span></div></div>
+<div class="c"><b>Профессиональное развитие</b><div class="bar"><i style="width:${pct}%"></i></div><span class="mu">${pct}% · завершайте проекты и подтверждайте навыки</span>${S.res?`<p>Ваше направление: <b>${P[S.res[0][0]].e} ${P[S.res[0][0]].n}</b></p>`:'<p class="mu">Пройдите «Тест профессии», чтобы узнать подходящее направление.</p>'}</div>
+<div class="c"><b>Текущие задания</b>${act.length?act.map(a=>`<p>${pr(a.pid).t} <span class="mu">· ${pr(a.pid).c}</span></p>`).join(''):'<p class="mu">Нет активных заданий. Откройте «Найти работу».</p>'}</div>
+<div class="c"><b>Последние достижения</b>${done.length?done.map(a=>`<p>🏆 Завершён проект «${pr(a.pid).t}», оценка ${a.gr}/5</p>`).join(''):'<p class="mu">Достижений пока нет.</p>'}</div>`}
+if(sec==='find'){if(S.open){const t=pr(S.open),a=m.find(a=>a.pid===t.id);
+return nav+`<div class="c"><button class="btn g" onclick="S.open=0;draw()">К списку</button><h2>${t.t}</h2><div class="mu">${t.c} · ${t.cat} · срок ${t.days} дн. · ${t.ty} · около ${t.h} ч</div><p>${t.d}</p><div>${tg(t.sk)}</div><br><button class="btn" ${a?'disabled':''} onclick="apply(${t.id})">${a?'Вы уже откликнулись':'Откликнуться'}</button>${a?` <button class="btn g" onclick="openMessages(${a.id})">Написать работодателю</button>`:''}</div>`}
+return nav+`<div class="c"><input placeholder="Поиск по названию, компании, навыку" value="${E(S.q)}" oninput="S.q=this.value;fl()"><div class="chips">${['Все',...CATS].map(c=>`<button class="chip ${S.cat===c?'on':''}" onclick="S.cat='${c}';draw()">${c}</button>`).join('')}</div><div id="fl">${list().map(taskCard).join('')||'<p class="mu">Ничего не найдено</p>'}</div></div>`}
+if(sec==='mine'){const g=(st,tt,f)=>{const l=m.filter(a=>st.includes(a.st));return `<div class="c"><b>${tt} (${l.length})</b>${l.length?l.map(f).join(''):'<p class="mu">Пусто</p>'}</div>`};
+return nav+g(['pending','rej'],'Ожидают рассмотрения',a=>`<p>${pr(a.pid).t} <span class="tag">${a.st==='rej'?'Отклонено':'На рассмотрении'}</span></p>`)
++g(['active'],'В процессе выполнения',a=>`<div style="padding:10px 0;border-top:1px solid var(--bd)"><b>${pr(a.pid).t}</b><div class="mu">${pr(a.pid).c} · срок ${pr(a.pid).days} дн.</div>${a.work?`<p class="ok">Загружено: ${a.work}. Ожидает проверки работодателя.</p>`:''}<input type="file" id="f${a.id}"><button class="btn" onclick="up(${a.id})">${a.work?'Загрузить заново':'Загрузить работу'}</button></div>`)
++g(['done'],'Завершённые',a=>`<div style="padding:10px 0;border-top:1px solid var(--bd)"><b>${pr(a.pid).t}</b> <span class="tag">Оценка ${a.gr}/5</span><div class="mu">Комментарий: ${a.cm}</div><div>${tg(a.sk)}</div><p class="ok">Завершение подтверждено работодателем</p></div>`)}
+if(sec==='skills'){const all=[...new Set([...DB.prof.skills,...cs])];
+return nav+`<div class="c"><b>Мои навыки</b><div class="mu">Навык становится подтверждённым после проверки работы работодателем.</div>${all.map(s=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span>${s}</span><span class="tag ${cs.includes(s)?'ok':''}">${cs.includes(s)?'✔ Подтверждён':'Заявлен'}</span></div>`).join('')}<div class="row" style="margin-top:12px"><input id="ns" placeholder="Новый навык" style="flex:1;margin:0"><button class="btn" onclick="addSk()">Добавить</button></div></div>`}
+if(sec==='passport'){const p=DB.prof,all=[...new Set([...p.skills,...cs])],ini=Array.from(p.name.match(/\p{L}+/gu)||[]).map(word=>word[0]).join('').slice(0,2).toUpperCase();
+return nav+`<div class="c"><div class="row" style="justify-content:flex-start;gap:16px">${p.photo?`<img class="av" src="${p.photo}" alt="">`:`<div class="av">${ini}</div>`}<div><h2 style="margin:0">${p.name}</h2><div class="mu">${p.uni} · ${p.major} · ${p.course}</div><span class="tag">Skill Passport</span></div></div></div>
+<div class="c"><b>Навыки</b><br><br>${all.map(s=>`<span class="tag ${cs.includes(s)?'ok':''}">${cs.includes(s)?'✔ ':''}${s}</span>`).join('')||'<span class="mu">Нет навыков</span>'}</div>
+<div class="c"><b>Завершённые проекты</b>${done.length?done.map(a=>`<p>📁 ${pr(a.pid).t} · ${pr(a.pid).c} · ${a.gr}/5</p>`).join(''):'<p class="mu">Пока нет завершённых проектов.</p>'}</div>
+<div class="c"><b>Сертификаты и достижения</b>${done.length?done.map(a=>`<p>🎓 Сертификат: «${pr(a.pid).t}», ${pr(a.pid).c}</p>`).join('')+(done.length>=3?'<p>🏅 Три выполненных проекта</p>':'<p>🏅 Первый проект выполнен</p>'):'<p class="mu">Появятся после завершения проектов.</p>'}</div>
+<div class="c"><b>Отзывы работодателей</b>${done.length?done.map(a=>`<p>«${a.cm}» <span class="mu">— ${pr(a.pid).c}</span></p>`).join(''):'<p class="mu">Пока нет отзывов.</p>'}</div>
+${DB.prof.about?`<div class="c"><b>О себе</b><p class="preserve user-text">${E(DB.prof.about)}</p></div>`: ''}
+${sharedAwards()}<button class="btn noprint" onclick="pdf()">Скачать портфолио в PDF</button>`}
+const p=DB.prof;return nav+studentSettings()+`<div class="c"><b>Профиль</b><br><br><label>Имя и фамилия<input id="p_name" value="${p.name}"></label><label>Университет<input id="p_uni" value="${p.uni}"></label><label>Специальность<input id="p_major" value="${p.major}"></label><label>Курс<input id="p_course" value="${p.course}"></label><label>Фото профиля<input type="file" id="ph" accept="image/*" onchange="photo(this)"></label><button class="btn" onclick="saveProf()">Сохранить</button> <button class="btn g" onclick="resetAll()">Сбросить демо-данные</button></div>`}
+function resetAll(){DB=seed();ens();S.view='land';save();S.done=false;S.res=null;S.ans=[];S.started=false;toast('Демо-данные сброшены');draw()}
+function setApp(id,st){const a=DB.apps.find(a=>a.id===id);a.st=st;save();toast(st==='active'?'Студент принят в проект':'Отклик отклонён');draw()}
+function fin(id){const a=DB.apps.find(a=>a.id===id);a.st='done';a.gr=+$('#g'+id).value;a.cm=E($('#m'+id).value.trim()||'Без комментария');a.sk=pr(a.pid).sk;save();toast('Проект завершён, навыки подтверждены');draw()}
+function addT(){const t=$('#et').value.trim(),c=$('#ec').value.trim(),d=$('#ed').value.trim(),sk=$('#es').value.split(',').map(x=>E(x.trim())).filter(Boolean),days=+$('#edd').value;
+if(!t||!c||!d||!sk.length||!(days>0)){toast('Заполните все поля формы');return}
+DB.pr.unshift(mk(Date.now(),E(c),E(t),$('#ecat').value,E(d),sk,days,$('#ety').value,Math.min(20,days*2)));save();toast('Проект опубликован');S.sec.employer='my';draw()}
+function employer(){const sec=S.sec.employer,nav=chips([['home','Главная'],['my','Мои проекты'],['add','Добавить проект'],['students','Студенты'],['apps','Отклики'],['messages','Сообщения'],['set','Настройки']],'employer');
+if(sec==='messages')return nav+messages('employer');
+if(S.cand)return nav+portfolio(S.cand);if(sec==='students')return nav+resumeCatalog()+applicantList();if(sec==='set')return nav+preferences()+empSet();
+if(sec==='home')return nav+`<div class="g3"><div class="c st"><b>${DB.pr.length}</b><span class="mu">проектов</span></div><div class="c st"><b>${DB.apps.length}</b><span class="mu">откликов</span></div><div class="c st"><b>${DB.apps.filter(a=>a.st==='done').length}</b><span class="mu">завершено</span></div></div><div class="c"><b>На проверке</b>${DB.apps.filter(a=>a.st==='active'&&a.work).map(a=>`<p>${a.who}: «${pr(a.pid).t}»</p>`).join('')||'<p class="mu">Нет работ на проверке.</p>'}</div>`;
+if(sec==='my')return nav+`<div class="c"><b>Мои проекты</b>${DB.pr.map(t=>`<div class="row" style="padding:10px 0;border-top:1px solid var(--bd)"><div><b>${t.t}</b><div class="mu">${t.c} · ${t.cat} · ${t.days} дн.</div></div><span class="tag">Откликов: ${DB.apps.filter(a=>a.pid===t.id).length}</span></div>`).join('')}</div>`;
+if(sec==='add')return nav+`<div class="c"><h3 style="margin-top:0">Новый проект</h3><label>Название<input id="et"></label><label>Компания<input id="ec" value="${DB.emp.company}"></label><label>Категория<select id="ecat">${CATS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></label><label>Описание<textarea id="ed" rows="3"></textarea></label><label>Навыки (через запятую)<input id="es" placeholder="Excel, SMM"></label><label>Срок, дней<input id="edd" type="number" min="1" value="5"></label><label>Условия<select id="ety"><option value="Учебное">Учебное</option><option value="Оплачиваемое">Оплачиваемое</option><option value="Неоплачиваемое">Неоплачиваемое</option></select></label><button class="btn" onclick="addT()">Опубликовать проект</button></div>`;
+return nav+`<div class="c"><b>Отклики студентов</b>${DB.apps.map(a=>{const t=pr(a.pid);let x='';
+if(a.st==='pending')x=`<button class="btn" onclick="setApp(${a.id},'active')">Принять</button> <button class="btn g" onclick="setApp(${a.id},'rej')">Отклонить</button>`;
+else if(a.st==='active')x=a.work?`<p class="ok">Работа: ${a.work} ${a.data?`<a href="${a.data}" download="${a.work}">Скачать</a>`:a.big?'<span class="mu">(файл больше 1 МБ, не сохранён)</span>':'<span class="mu">(демо-файл)</span>'}</p><select id="g${a.id}"><option>5</option><option>4</option><option>3</option><option>2</option></select><input id="m${a.id}" placeholder="Отзыв о работе"><button class="btn" onclick="fin(${a.id})">Подтвердить навыки и завершить</button>`:'<p class="mu">Ждём загрузки работы студентом.</p>';
+else if(a.st==='done')x=`<p class="ok">Завершено, оценка ${a.gr}/5. «${a.cm}»</p>${tg(a.sk)}`;else x='<span class="tag">Отклонено</span>';
+return `<div style="padding:12px 0;border-top:1px solid var(--bd)"><div class="row"><span><b>${a.who}</b> <span class="mu">→ ${t.t}</span></span><button class="btn g" onclick="cd(${a.id})">Портфолио</button>${a.me?`<button class="btn g" onclick="openMessages(${a.id})">Написать студенту</button>`: ''}</div><div style="margin-top:6px">${x}</div></div>`}).join('')||'<p class="mu">Откликов пока нет.</p>'}</div>`}
+function university(){const sec=S.sec.university,nav=chips([['home','Главная'],['students','Студенты'],['skills','Навыки'],['projects','Проекты'],['report','Отчёты'],['set','Настройки']],'university'),
+done=DB.apps.filter(a=>a.st==='done'),names=[...new Set(DB.apps.map(a=>a.who))],sk={Excel:18,Figma:12,SMM:10,HTML:9,Коммуникация:8};
+done.forEach(a=>a.sk.forEach(s=>sk[s]=(sk[s]||0)+1));const sks=Object.entries(sk).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=sks[0][1];
+const dem=CATS.map(c=>[c,DB.pr.filter(t=>t.cat===c).length]).sort((a,b)=>b[1]-a[1]);
+const bars=l=>l.map(([k,v])=>`<div class="pb" style="grid-template-columns:130px 1fr 34px"><span>${k}</span><div class="bar"><i style="width:${v/(l[0][1]||1)*100}%"></i></div><span>${v}</span></div>`).join('');
+const st={n:120+names.length,d:34+done.length,e:50+new Set(done.map(a=>a.who)).size};
+if(sec==='students')return nav+`<div class="c"><b>Студенты платформы</b>${names.map(n=>`<div class="row" style="padding:10px 0;border-top:1px solid var(--bd)"><span>${n}</span><span class="tag">Завершено: ${done.filter(a=>a.who===n).length}</span></div>`).join('')}<p class="mu">Всего в демо-данных: ${st.n} студентов.</p></div>`;
+if(sec==='skills')return nav+`<div class="c"><b>Самые распространённые навыки</b><br><br>${bars(sks)}</div>`;
+if(sec==='projects')return nav+`<div class="c"><b>Проекты компаний</b>${DB.pr.map(t=>`<div class="row" style="padding:10px 0;border-top:1px solid var(--bd)"><div><b>${t.t}</b><div class="mu">${t.c} · ${t.cat}</div></div><span class="tag">Завершено: ${done.filter(a=>a.pid===t.id).length}</span></div>`).join('')}</div>`;
+if(sec==='set')return nav+preferences();
+if(sec==='report')return nav+`<div class="c"><b>Отчёт по практике</b><p>Зарегистрировано студентов: ${st.n}. Завершено проектов: ${st.d}. Студентов с подтверждённым опытом: ${st.e}.</p><p>Самое востребованное направление: ${dem[0][0]}. Самый частый навык: ${sks[0][0]}.</p><p class="mu">Часть чисел демонстрационная, остальные считаются по действиям на платформе.</p>${DB.prof.about?`<div class="c"><b>О себе</b><p class="preserve user-text">${E(DB.prof.about)}</p></div>`: ''}
+<button class="btn noprint" onclick="pdf()">Скачать отчёт в PDF</button></div>`;
+return nav+`<div class="g3" style="margin-bottom:12px"><div class="c st"><b>${st.n}</b><span class="mu">студентов</span></div><div class="c st"><b>${st.d}</b><span class="mu">проектов завершено</span></div><div class="c st"><b>${st.e}</b><span class="mu">с подтверждённым опытом</span></div></div><div class="c"><b>Востребованные направления у работодателей</b><br><br>${bars(dem)}</div><p class="mu">Часть данных демонстрационная.</p>`}
+
+const RN={student:'Студент',employer:'Работодатель',university:'Университет'};
+const META={'Алия К.':['Экономический университет','Экономика','3 курс'],'Тимур Р.':['Технический университет','IT','2 курс'],'Дина С.':['Институт дизайна','Дизайн','4 курс']};
+const hh=s=>{let x=5381;for(const c of s)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
+function ens(){DB.users=DB.users||[];DB.emp=DB.emp||{company:'Моя компания',rep:'Представитель',email:'',field:'IT'};DB.uni=DB.uni||{name:'Ташкентский университет',contact:'',email:''};DB.cur=DB.cur||null}
+ens();if(DB.cur){S.view='app';S.tab=DB.cur.role}
+const logo='<b style="font-size:20px;cursor:pointer" onclick="S.view=\'land\';draw()">FIRST<span style="color:var(--ac)">STEP</span></b>';
+function sc(id){if(S.view!=='land'){S.view='land';draw()}setTimeout(()=>{const e=$('#'+id);e?e.scrollIntoView({behavior:'smooth'}):window.scrollTo(0,0)},340)}
+const toReg=()=>{S.view='auth';S.am='reg';draw()};
+function needLogin(){toast('Войдите или зарегистрируйтесь, чтобы открыть проект и откликнуться');S.view='auth';S.am='in';draw()}
+function setCur(role){DB.cur={role};S.tab=role;S.view='app';save();draw()}
+function demo(role){setCur(role)}
+function logout(){DB.cur=null;S.view='land';save();draw()}
+function login(){const e=($('#l_email').value||'').trim().toLowerCase(),p=$('#l_pw').value;if(!e||!p){toast('Введите почту и пароль');return}
+const u=DB.users.find(u=>u.email===e&&u.h===hh(p));if(!u){toast('Неверная почта или пароль');return}setCur(u.role)}
+function register(){const r=S.rr,v=id=>($('#'+id)||{value:''}).value.trim(),email=v('r_email'),pw=v('r_pw');
+const need={student:['r_name','r_uni','r_major','r_course'],employer:['r_comp','r_rep','r_field'],university:['r_un','r_cont']}[r];
+if(need.some(id=>!v(id))||!email||!pw){toast('Заполните все обязательные поля');return}
+if(!/^\S+@\S+\.\S+$/.test(email)){toast('Введите корректный адрес почты');return}
+if(pw.length<6){toast('Пароль должен быть не короче 6 символов');return}
+if(DB.users.some(u=>u.email===email.toLowerCase())){toast('Этот адрес уже зарегистрирован');return}
+DB.users.push({email:email.toLowerCase(),h:hh(pw),role:r});
+if(r==='student'){DB.apps=DB.apps.filter(a=>!a.me);DB.prof={name:E(v('r_name')),uni:E(v('r_uni')),major:E(v('r_major')),course:E(v('r_course')),skills:v('r_sk').split(',').map(x=>E(x.trim())).filter(Boolean)}}
+if(r==='employer')DB.emp={company:E(v('r_comp')),rep:E(v('r_rep')),email:E(email),field:E(v('r_field'))};
+if(r==='university')DB.uni={name:E(v('r_un')),contact:E(v('r_cont')),email:E(email)};
+toast('Регистрация прошла успешно');setCur(r)}
+function nav(){const l=[['Главная',"S.view='land';draw()"],['Как это работает',"sc('how')"],['Проекты',"sc('prj')"],['Для компаний',"sc('biz')"],[DB.cur?'Личный кабинет':'Войти',DB.cur?"S.view='app';draw()":"S.view='auth';S.am='in';draw()"]];
+return `<div class="c noprint" style="padding:12px 16px"><div class="row">${logo}<button class="btn" onclick="toReg()">Начать сейчас</button></div><div class="chips wrap" style="margin:10px 0 0">${l.map(([t,f])=>`<button class="chip" onclick="${f}">${t}</button>`).join('')}</div></div>`}
+function landing(){const pv=DB.pr.slice(0,3);
+return `<div class="c" style="padding:28px 20px"><h2 style="font-size:30px;margin:0 0 10px">Твой первый опыт начинается здесь.</h2><p>Получай практический опыт, работай над реальными проектами компаний, развивай навыки и создавай профессиональное портфолио ещё во время учёбы.</p><button class="btn" onclick="sc('prj')">Найти работу</button> <button class="btn g" onclick="sc('how')">Как это работает</button></div>
+<div class="gr">${[['🎯','Реальные задачи','Проекты от настоящих компаний вместо учебных примеров'],['🛂','Skill Passport','Навыки подтверждаются работодателем после проверки работы'],['🕒','Под ваш график','Микро-задания на 2–10 часов, подходящие под расписание'],['📈','Видимый результат','Портфолио, отзывы и сертификаты ещё до диплома']].map(([e,t,d])=>`<div class="c"><div style="font-size:26px">${e}</div><b>${t}</b><div class="mu">${d}</div></div>`).join('')}</div>
+<div class="g3" style="margin:12px 0"><div class="c st"><b>120+</b><span class="mu">студентов</span></div><div class="c st"><b>34</b><span class="mu">проекта</span></div><div class="c st"><b>18</b><span class="mu">компаний</span></div></div><p class="mu">Демонстрационные значения, это пример.</p>
+<div class="c" id="how"><h3 style="margin-top:0">Как это работает</h3><ol><li><b>Студент</b> проходит тест, получает направление и выбирает проект.</li><li><b>Работодатель</b> принимает отклик, проверяет работу, оценивает её и подтверждает навыки.</li><li><b>Университет</b> видит статистику и засчитывает практику.</li></ol></div>
+<div class="c" id="prj"><h3 style="margin-top:0">Проекты</h3>${pv.map(t=>`<div style="padding:12px 0;border-top:1px solid var(--bd)"><div class="row"><b>${t.t}</b><span class="tag">${t.cat}</span></div><div class="mu">${t.c} · ${t.days} дн. · ${t.ty}</div><button class="btn g" onclick="needLogin()">Подробнее</button></div>`).join('')}</div>
+<div class="c" id="biz"><h3 style="margin-top:0">Для компаний</h3><p>Публикуйте короткие задания, находите мотивированных студентов и проверяйте их навыки на реальной задаче без найма на полгода.</p><button class="btn" onclick="S.rr='employer';toReg()">Опубликовать проект</button></div>`}
+const fld=(id,l,t='text',ph='')=>`<label>${l}<input id="${id}" type="${t}" placeholder="${ph}"></label>`;
+function auth(){const reg=S.am==='reg';let b;
+if(!reg)b=`<b>Демо-аккаунты</b><div class="mu" style="margin:4px 0 8px">Быстрый вход с готовыми данными</div><button class="btn" onclick="demo('student')">Войти как студент</button> <button class="btn" onclick="demo('employer')">Войти как работодатель</button> <button class="btn" onclick="demo('university')">Войти как университет</button><hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><b>Вход по почте</b>${fld('l_email','Электронная почта','email')}${fld('l_pw','Пароль','password')}<button class="btn" onclick="login()">Войти</button>`;
+else{const f={student:fld('r_name','Имя и фамилия')+fld('r_email','Электронная почта','email')+fld('r_uni','Университет')+fld('r_major','Специальность')+fld('r_course','Курс обучения')+fld('r_sk','Навыки (через запятую)','text','Excel, Figma'),
+employer:fld('r_comp','Название компании')+fld('r_rep','Имя представителя')+fld('r_email','Электронная почта','email')+fld('r_field','Сфера деятельности'),
+university:fld('r_un','Название университета')+fld('r_cont','Контактное лицо')+fld('r_email','Электронная почта','email')}[S.rr];
+b=`<b>Выберите роль</b><div class="chips" style="margin-top:8px">${Object.keys(RN).map(r=>`<button class="chip ${S.rr===r?'on':''}" onclick="S.rr='${r}';draw()">${RN[r]}</button>`).join('')}</div>${f}${fld('r_pw','Пароль (не короче 6 символов)','password')}<button class="btn" onclick="register()">Зарегистрироваться</button>`}
+return `<div class="c"><div class="chips"><button class="chip ${!reg?'on':''}" onclick="S.am='in';draw()">Вход</button><button class="chip ${reg?'on':''}" onclick="S.am='reg';draw()">Регистрация</button></div>${b}</div>`}
+function hdr(){const r=DB.cur.role,n=r==='student'?DB.prof.name:r==='employer'?DB.emp.company:DB.uni.name;
+return `<div class="c row noprint" style="padding:12px 16px">${logo}<span class="mu">${RN[r]} · ${n}</span><div class="row">${r==='university'?'':'<button class="btn g" onclick="openMessages()">💬 Сообщения</button>'}<button class="btn g" onclick="logout()">Выйти</button></div></div>`}
+function cd(id){S.cand=DB.apps.find(a=>a.id===id).who;draw()}
+function portfolio(who){const ap=DB.apps.filter(a=>a.who===who),done=ap.filter(a=>a.st==='done'),isMe=ap.some(a=>a.me),i=isMe?[DB.prof.uni,DB.prof.major,DB.prof.course]:(META[who]||['—','—','—']),sk=[...new Set(done.flatMap(a=>a.sk||[]))];
+return `<div class="c"><button class="btn g" onclick="S.cand=0;draw()">Назад</button><h2>${who}</h2><div class="mu">${i.join(' · ')}</div><p><b>Подтверждённые навыки</b></p>${tg(sk)||'<span class="mu">Пока нет подтверждённых навыков</span>'}<p><b>Завершённые проекты</b></p>${done.map(a=>`<p>📁 ${pr(a.pid).t} · оценка ${a.gr}/5<br><span class="mu">«${a.cm}»</span></p>`).join('')||'<span class="mu">Нет завершённых проектов</span>'}<p><b>Отклики</b></p>${ap.map(a=>`<p class="mu">${pr(a.pid).t}</p>`).join('')}</div>`+(isMe?sharedAwards():'')}
+function applicantList(){const names=[...new Set(DB.apps.map(a=>a.who))];return `<div class="c"><b>Студенты</b>${names.map(n=>{const ap=DB.apps.filter(a=>a.who===n);const sk=[...new Set(ap.filter(a=>a.st==='done').flatMap(a=>a.sk))];return `<div style="padding:12px 0;border-top:1px solid var(--bd)"><div class="row"><b>${n}</b><button class="btn g" onclick="cd(${ap[0].id})">Портфолио</button></div><div style="margin-top:6px">${tg(sk)||'<span class="mu">Навыки пока не подтверждены</span>'}</div></div>`}).join('')||'<p class="mu">Пока нет студентов.</p>'}</div>`}
+function empSet(){const e=DB.emp;return `<div class="c"><b>Профиль компании</b><br><br><label>Название компании<input id="e_company" value="${e.company}"></label><label>Представитель<input id="e_rep" value="${e.rep}"></label><label>Электронная почта<input id="e_email" value="${e.email}"></label><label>Сфера деятельности<input id="e_field" value="${e.field}"></label><button class="btn" onclick="saveEmp()">Сохранить</button></div>`}
+function saveEmp(){['company','rep','email','field'].forEach(k=>{const v=$('#e_'+k).value.trim();if(v)DB.emp[k]=E(v)});save();toast('Настройки сохранены');draw()}
+function photo(i){const f=i.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Выберите изображение');return}
+const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);DB.prof.photo=c.toDataURL('image/jpeg',.8);save();toast('Фото обновлено');draw()};im.onerror=()=>toast('Не удалось открыть изображение');im.src=r.result};r.readAsDataURL(f)}
+function up(id){const f=$('#f'+id).files[0];if(!f){toast('Сначала выберите файл');return}
+const a=DB.apps.find(x=>x.id===id),done=d=>{a.work=E(f.name);a.data=d;a.big=!d;save();toast(d?'Работа загружена и отправлена на проверку':'Имя файла сохранено, сам файл больше 1 МБ и в демо не хранится');draw()};
+if(f.size>1048576){done('');return}const r=new FileReader();r.onload=()=>done(r.result);r.onerror=()=>toast('Не удалось прочитать файл');r.readAsDataURL(f)}
+function draw(){const v=S.view,k=[v,S.tab,S.sec[S.tab],S.settings,S.open,S.cand,S.i,S.done,S.started,S.am,S.rr].join('|'),a=$('#app');
+const go=()=>{const c0=a.querySelector('.chips'),ps=c0?c0.scrollLeft:0;
+a.innerHTML=v==='land'?nav()+landing():v==='auth'?nav()+auth():hdr()+(S.tab==='student'?student():S.tab==='employer'?employer():university());
+translate(a);
+scrollChat();
+if(k!==draw.k){draw.k=k;a.classList.remove('in');void a.offsetWidth;a.classList.add('in');window.scrollTo(0,0)}else a.classList.remove('in');
+const on=a.querySelector('.chips:not(.wrap) .chip.on');if(on){const p=on.parentNode;p.scrollLeft=ps;p.scrollTo({left:Math.max(0,on.offsetLeft-24),behavior:'smooth'})}};
+const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+clearTimeout(draw.t);a.classList.remove('out');
+if(k!==draw.k&&a.innerHTML&&!rm){a.classList.add('out');draw.t=setTimeout(()=>{a.classList.remove('out');go()},150)}else go()}
+function clickSound(){
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if(!Audio)return;
+  const ctx = clickSound.ctx ||= new Audio();
+  ctx.resume().then(()=>{
+    const t=ctx.currentTime, tone=ctx.createOscillator(), volume=ctx.createGain();
+    tone.frequency.setValueAtTime(520,t);
+    tone.frequency.exponentialRampToValueAtTime(760,t+.045);
+    volume.gain.setValueAtTime(.07,t);
+    volume.gain.exponentialRampToValueAtTime(.001,t+.075);
+    tone.connect(volume);volume.connect(ctx.destination);
+    tone.start(t);tone.stop(t+.08);
+  }).catch(()=>{});
+}
+// капли
+(function(){const g=$('#goo');const n=(navigator.hardwareConcurrency||4)<=4?4:6;for(let i=0;i<n;i++){const d=document.createElement('div'),w=26+Math.random()*44;d.className='dr';
+d.style.cssText=`left:${6+i*(88/n)+Math.random()*5}%;width:${w}px;height:${w}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s`;g.appendChild(d)}})();
+function loadingMusic(){
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  const chords=[[220,261.6,329.6],[174.6,220,261.6],[130.8,196,261.6],[196,246.9,293.7]];
+  let ctx,bus,timer,next=0,beat=0,stopped=false;
+  function note(frequency,time,duration,volume,type='sine',attack=Math.min(.7,duration/3)){
+    const tone=ctx.createOscillator(),gain=ctx.createGain();
+    tone.type=type;tone.frequency.value=frequency;
+    gain.gain.setValueAtTime(.0001,time);
+    gain.gain.linearRampToValueAtTime(volume,time+attack);
+    gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
+    tone.connect(gain);gain.connect(bus);
+    tone.start(time);tone.stop(time+duration+.1);
+  }
+  function schedule(){
+    if(ctx?.state!=='running')return;
+    next=Math.max(next,ctx.currentTime+.05);
+    while(next<ctx.currentTime+1.2){
+      const chord=chords[Math.floor(beat/4)%chords.length];
+      if(beat%4===0)for(const frequency of chord){
+        note(frequency/2,next,5.5,.08);
+        note(frequency,next,5.5,.03,'triangle');
+      }
+      if(Math.random()<.7)note(chord[Math.floor(Math.random()*3)]*(Math.random()<.5?2:4),next,2.2,.035);
+      next+=1;
+      beat++;
+    }
+  }
+  async function start(){
+    if(!Audio||stopped||timer!==undefined)return;
+    try{
+      if(!ctx){
+        ctx=new Audio();
+        const lowpass=ctx.createBiquadFilter();
+        lowpass.type='lowpass';lowpass.frequency.value=2200;
+        bus=ctx.createGain();bus.connect(lowpass);lowpass.connect(ctx.destination);
+      }
+      if(ctx.state!=='running')await ctx.resume();
+      if(stopped||timer!==undefined||ctx.state!=='running')return;
+      schedule();
+      timer=setInterval(schedule,250);
+    }catch{}
+  }
+  function step(index){
+    if(ctx?.state!=='running'||stopped)return;
+    const pitch=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784][index];
+    const time=ctx.currentTime+.02;
+    note(pitch,time,1.8,.2,'sine',.01);
+    note(pitch*2,time,1,.06,'triangle',.01);
+    note(pitch/2,time,1.2,.05,'sine',.02);
+  }
+  function finish(){
+    if(ctx?.state!=='running'||stopped)return;
+    [261.6,329.6,392,523.3,659.3,784].forEach((pitch,index)=>{
+      note(pitch,ctx.currentTime+.1+index*.09,3.2,.12,'sine',.02);
+    });
+  }
+  function stop(){
+    stopped=true;
+    clearInterval(timer);
+    if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});
+  }
+  return {start,step,finish,stop};
+}
+function loading(){
+  let progress=0,lit=0;
+  const screen=$('#ld'),steps=$('#tr'),button=$('#lgo'),status=$('#lt');
+  const music=loadingMusic();
+  const gesture=new AbortController();
+  for(const event of ['pointerdown','keydown']){
+    document.addEventListener(event,music.start,{signal:gesture.signal});
+  }
+  music.start();
+  for(let i=0;i<9;i++)steps.appendChild(document.createElement('i'));
+  const timer=setInterval(()=>{
+    progress=Math.min(100,progress+10);
+    $('#lp').textContent=progress+'%';
+    const ready=Math.floor(progress*steps.children.length/100);
+    while(lit<ready){steps.children[lit].classList.add('on');music.step(lit++)}
+    if(progress===100){
+      clearInterval(timer);
+      status.textContent='Всё готово';
+      translate(status);
+      music.finish();
+      button.classList.add('on');
+    }
+  },420);
+  button.onclick=()=>{
+    gesture.abort();
+    clearInterval(timer);
+    music.stop();
+    screen.classList.add('out');
+    setTimeout(()=>screen.remove(),950);
+  };
+}
+function ripple(b,e){const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height)*1.6;
+s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,.chip,.opt,a[href]');if(!b||b.disabled)return;
+if(b.classList.contains('btn')||b.classList.contains('chip')||b.classList.contains('opt'))ripple(b,e)},{passive:true});
+document.addEventListener('click',event=>{
+  if(event.target.closest('button:not(:disabled)'))clickSound();
+});
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('hid',document.hidden));
+const translations={
+  "Диалоги": ["Conversations", "Suhbatlar"],
+  "История сообщений": ["Message history", "Xabarlar tarixi"],
+  "Напишите сообщение…": ["Write a message…", "Xabar yozing…"],
+  "Здесь можно попробовать переписку под двумя ролями.": ["Try chatting as both roles here.", "Bu yerda ikkala rol orqali yozishmani sinab ko‘ring."],
+  "Задайте вопрос о проекте или уточните детали.": ["Ask a question about the project or clarify the details.", "Loyiha haqida savol bering yoki tafsilotlarni aniqlashtiring."],
+  "Пробный диалог": ["Practice chat", "Sinov suhbati"],
+  "Написать работодателю": ["Message the employer", "Ish beruvchiga yozish"],
+  "Написать студенту": ["Message the student", "Talabaga yozish"],
+  "Отправьте сообщение и откройте этот диалог под другой ролью в том же браузере.": ["Send a message, then open this chat as the other role in the same browser.", "Xabar yuboring, so‘ng shu brauzerda boshqa rolga kirib suhbatni oching."],
+  "Загруженные достижения видны в демо-портфолио.": ["Uploaded achievements are visible in the demo portfolio.", "Yuklangan yutuqlar demo portfolioda ko‘rinadi."],
+  "Открыть FIRSTSTEP": ["Open FIRSTSTEP", "FIRSTSTEPni ochish"],
+  "первый шаг к опыту": ["your first step towards experience", "tajriba sari ilk qadam"],
+  "Резюме": ["Résumé", "Rezyume"],
+  "Коротко о кандидате": ["Candidate summary", "Nomzod haqida qisqacha"],
+  "Ищу первую стажировку в разработке. Пишу и тестирую код, веду историю изменений в Git.": ["Seeking my first development internship. I write and test code and track changes in Git.", "Dasturlash bo‘yicha ilk amaliyotni izlayapman. Kod yozaman, sinayman va o‘zgarishlarni Git orqali kuzataman."],
+  "Проектирую понятные интерфейсы и проверяю решения с пользователями.": ["I design clear interfaces and validate decisions with users.", "Tushunarli interfeyslar yarataman va yechimlarni foydalanuvchilar bilan sinayman."],
+  "Изучаю аудиторию, планирую продвижение и оцениваю результаты по данным.": ["I research audiences, plan promotions and measure results with data.", "Auditoriyani o‘rganaman, targ‘ibotni rejalayman va natijalarni ma’lumotlar asosida baholayman."],
+  "Описываю требования, изучаю процессы и формулирую выводы для команды.": ["I document requirements, study processes and summarise findings for the team.", "Talablarni yozaman, jarayonlarni o‘rganaman va jamoa uchun xulosalar tayyorlayman."],
+  "Разбиваю проект на задачи, согласую сроки и отслеживаю выполнение.": ["I break projects into tasks, agree on deadlines and track progress.", "Loyihani vazifalarga ajrataman, muddatlarni kelishaman va bajarilishini kuzataman."],
+  "Интересуюсь подбором и адаптацией. Систематизирую информацию о кандидатах.": ["I am interested in hiring and onboarding. I organise candidate information.", "Xodimlarni tanlash va moslashtirishga qiziqaman. Nomzodlar ma’lumotini tartiblayman."],
+  "Строю финансовые модели и объясняю, какие допущения влияют на результат.": ["I build financial models and explain which assumptions affect the result.", "Moliyaviy modellar tuzaman va natijaga qaysi taxminlar ta’sir qilishini tushuntiraman."],
+  "Главная": ["Home", "Bosh sahifa"],
+  "Найти работу": ["Find work", "Ish topish"],
+  "Найти проект": ["Find work", "Ish topish"],
+  "Мои проекты": ["My projects", "Loyihalarim"],
+  "Мои навыки": ["My skills", "Ko‘nikmalarim"],
+  "Skill Passport": ["Skills passport", "Ko‘nikmalar pasporti"],
+  "Тест профессии": ["Career test", "Kasb testi"],
+  "Настройки": ["Settings", "Sozlamalar"],
+  "Оформление": ["Theme", "Mavzu"],
+  "Язык приложения": ["App language", "Ilova tili"],
+  "Глубокий космос": ["Deep Space", "Chuqur koinot"],
+  "Морской сланец": ["Sea Slate", "Dengiz slanetsi"],
+  "Ягодный мусс": ["Berry Mousse", "Rezavor muss"],
+  "Оливковый мох": ["Olive Moss", "Zaytun moxi"],
+  "Закрыть": ["Close", "Yopish"],
+  "Сохранить": ["Save", "Saqlash"],
+  "Профиль": ["Profile", "Profil"],
+  "О себе": ["About me", "Men haqimda"],
+  "Расскажите о своих интересах, сильных сторонах и целях": ["Describe your interests, strengths and goals", "Qiziqishlaringiz, kuchli tomonlaringiz va maqsadlaringiz haqida yozing"],
+  "Достижения": ["Achievements", "Yutuqlar"],
+  "Добавить достижение": ["Add achievement", "Yutuq qo‘shish"],
+  "Название достижения": ["Achievement title", "Yutuq nomi"],
+  "Файл сертификата": ["Certificate file", "Sertifikat fayli"],
+  "Пока нет достижений": ["No achievements yet", "Hozircha yutuqlar yo‘q"],
+  "Хранилище сертификатов недоступно": ["Certificate storage is unavailable", "Sertifikatlar xotirasiga kirib bo‘lmadi"],
+  "Выберите PDF или изображение": ["Choose a PDF or an image", "PDF yoki rasm tanlang"],
+  "Не удалось сохранить файл": ["Could not save the file", "Faylni saqlab bo‘lmadi"],
+  "Не удалось удалить файл": ["Could not delete the file", "Faylni o‘chirib bo‘lmadi"],
+  "Не удалось загрузить файл": ["Could not download the file", "Faylni yuklab bo‘lmadi"],
+  "Удалить": ["Delete", "O‘chirish"],
+  "Скачать": ["Download", "Yuklab olish"],
+  "Сообщения": ["Messages", "Xabarlar"],
+  "Сообщение": ["Message", "Xabar"],
+  "Начните диалог": ["Start a conversation", "Suhbatni boshlang"],
+  "Демо-переписка доступна между ролями в одном браузере": ["Demo conversations work between roles in the same browser", "Demo yozishmalari bir brauzerdagi rollar orasida ishlaydi"],
+  "Диалог появится после отклика на проект": ["A conversation opens after you apply for a project", "Loyihaga ariza yuborgach suhbat ochiladi"],
+  "Диалог": ["Conversation", "Suhbat"],
+  "Отправить": ["Send", "Yuborish"],
+  "Студент": ["Student", "Talaba"],
+  "Работодатель": ["Employer", "Ish beruvchi"],
+  "Университет": ["University", "Universitet"],
+  "Студенты": ["Students", "Talabalar"],
+  "Войти": ["Sign in", "Kirish"],
+  "Выйти": ["Sign out", "Chiqish"],
+  "Вход": ["Sign in", "Kirish"],
+  "Регистрация": ["Sign up", "Ro‘yxatdan o‘tish"],
+  "Зарегистрироваться": ["Sign up", "Ro‘yxatdan o‘tish"],
+  "Начать сейчас": ["Get started", "Boshlash"],
+  "Личный кабинет": ["Dashboard", "Shaxsiy kabinet"],
+  "Как это работает": ["How it works", "Qanday ishlaydi"],
+  "Проекты": ["Projects", "Loyihalar"],
+  "Для компаний": ["For companies", "Kompaniyalar uchun"],
+  "Твой первый опыт начинается здесь": ["Your first experience starts here", "Ilk ish tajribangiz shu yerda boshlanadi"],
+  "Получай практический опыт, работай над реальными проектами компаний, развивай навыки и создавай профессиональное портфолио ещё во время учёбы": ["Gain practical experience, work on real company projects, build skills and create a professional portfolio while studying", "O‘qish davomida kompaniyalarning haqiqiy loyihalarida qatnashing, tajriba va ko‘nikma orttiring, portfolio yarating"],
+  "Первый шаг к опыту: реальные микро-задачи вместо «требуется опыт 2 года».": ["Your first step towards experience through real, short projects.", "Haqiqiy qisqa loyihalar orqali tajriba sari ilk qadam."],
+  "Первый шаг к опыту": ["Your first step towards experience", "Tajriba sari ilk qadam"],
+  "Реальные задачи": ["Real tasks", "Haqiqiy vazifalar"],
+  "Проекты от настоящих компаний вместо учебных примеров": ["Projects from real companies", "Kompaniyalarning haqiqiy loyihalari"],
+  "Навыки подтверждаются работодателем после проверки работы": ["Employers verify skills after reviewing your work", "Ishni tekshirgach ish beruvchi ko‘nikmalarni tasdiqlaydi"],
+  "Под ваш график": ["Fits your schedule", "Jadvalingizga mos"],
+  "Микро-задания на 2–10 часов, подходящие под расписание": ["Short 2–10 hour tasks that fit your schedule", "Jadvalingizga mos 2–10 soatlik qisqa vazifalar"],
+  "Видимый результат": ["Visible results", "Ko‘rinadigan natija"],
+  "Портфолио, отзывы и сертификаты ещё до диплома": ["Portfolio, feedback and certificates before graduation", "Diplom olishdan oldin portfolio, fikrlar va sertifikatlar"],
+  "Демонстрационные значения, это пример": ["These figures are for demonstration", "Bu raqamlar namuna uchun keltirilgan"],
+  "проходит тест, получает направление и выбирает проект": ["takes a test, gets a career recommendation and chooses a project", "test topshiradi, kasb bo‘yicha tavsiya oladi va loyiha tanlaydi"],
+  "принимает отклик, проверяет работу, оценивает её и подтверждает навыки": ["accepts applications, reviews work and verifies skills", "arizani qabul qiladi, ishni baholaydi va ko‘nikmalarni tasdiqlaydi"],
+  "видит статистику и засчитывает практику": ["views statistics and grants internship credit", "statistikani ko‘radi va amaliyotni hisobga oladi"],
+  "Публикуйте короткие задания, находите мотивированных студентов и проверяйте их навыки на реальной задаче без найма на полгода": ["Post short tasks, find motivated students and assess their skills through real work", "Qisqa vazifalarni e’lon qiling, faol talabalarni toping va ko‘nikmalarini haqiqiy ishda baholang"],
+  "Опубликовать проект": ["Publish a project", "Loyihani e’lon qilish"],
+  "Подробнее": ["Details", "Batafsil"],
+  "Демо-аккаунты": ["Demo accounts", "Demo hisoblar"],
+  "Быстрый вход с готовыми данными": ["Quick access with sample data", "Namuna ma’lumotlari bilan tez kirish"],
+  "Войти как студент": ["Sign in as a student", "Talaba sifatida kirish"],
+  "Войти как работодатель": ["Sign in as an employer", "Ish beruvchi sifatida kirish"],
+  "Войти как университет": ["Sign in as a university", "Universitet sifatida kirish"],
+  "Вход по почте": ["Sign in by email", "Elektron pochta orqali kirish"],
+  "Выберите роль": ["Choose a role", "Rolni tanlang"],
+  "Электронная почта": ["Email", "Elektron pochta"],
+  "Пароль (не короче 6 символов)": ["Password (at least 6 characters)", "Parol (kamida 6 belgi)"],
+  "Пароль": ["Password", "Parol"],
+  "Имя и фамилия": ["Full name", "Ism va familiya"],
+  "Специальность": ["Major", "Mutaxassislik"],
+  "Курс обучения": ["Year of study", "O‘qish bosqichi"],
+  "Курс": ["Year", "Bosqich"],
+  "Навыки (через запятую)": ["Skills (comma-separated)", "Ko‘nikmalar (vergul bilan)"],
+  "Название компании": ["Company name", "Kompaniya nomi"],
+  "Имя представителя": ["Representative’s name", "Vakilning ismi"],
+  "Сфера деятельности": ["Industry", "Faoliyat sohasi"],
+  "Название университета": ["University name", "Universitet nomi"],
+  "Контактное лицо": ["Contact person", "Bog‘lanish uchun shaxs"],
+  "Войдите или зарегистрируйтесь, чтобы открыть проект и откликнуться": ["Sign in or register to view and apply for the project", "Loyihani ko‘rish va ariza yuborish uchun kiring yoki ro‘yxatdan o‘ting"],
+  "Введите почту и пароль": ["Enter your email and password", "Elektron pochta va parolni kiriting"],
+  "Неверная почта или пароль": ["Incorrect email or password", "Elektron pochta yoki parol noto‘g‘ri"],
+  "Пароль должен быть не короче 6 символов": ["Password must be at least 6 characters", "Parol kamida 6 belgidan iborat bo‘lishi kerak"],
+  "Введите корректный адрес почты": ["Enter a valid email address", "To‘g‘ri elektron pochta manzilini kiriting"],
+  "Этот адрес уже зарегистрирован": ["This email is already registered", "Bu manzil avval ro‘yxatdan o‘tgan"],
+  "Регистрация прошла успешно": ["Registration complete", "Ro‘yxatdan muvaffaqiyatli o‘tildi"],
+  "Заполните все обязательные поля": ["Complete all required fields", "Barcha majburiy maydonlarni to‘ldiring"],
+  "Заполните все поля формы": ["Complete all fields", "Barcha maydonlarni to‘ldiring"],
+  "Всё готово": ["All set", "Hammasi tayyor"],
+  "Загрузка…": ["Loading…", "Yuklanmoqda…"],
+  "Примеры резюме": ["Sample résumés", "Rezyume namunalari"],
+  "Вымышленные резюме для семи профессий": ["Fictional résumés across seven professions", "Yetti kasb bo‘yicha to‘qima rezyumelar"],
+  "Профессия": ["Profession", "Kasb"],
+  "Целевая должность": ["Target role", "Maqsadli lavozim"],
+  "Опыт": ["Experience", "Tajriba"],
+  "Волонтёрский проект": ["Volunteer project", "Ko‘ngilli loyiha"],
+  "Учебный проект": ["Academic project", "O‘quv loyihasi"],
+  "Junior Developer": ["Junior developer", "Boshlang‘ich dasturchi"],
+  "UI/UX Designer": ["UI/UX designer", "UI/UX dizayner"],
+  "Marketing Specialist": ["Marketing specialist", "Marketing mutaxassisi"],
+  "Business Analyst": ["Business analyst", "Biznes tahlilchi"],
+  "Project Manager": ["Project manager", "Loyiha menejeri"],
+  "HR Specialist": ["HR specialist", "Kadrlar mutaxassisi"],
+  "Financial Analyst": ["Financial analyst", "Moliyaviy tahlilchi"],
+  "Профессиональное развитие": ["Professional development", "Kasbiy rivojlanish"],
+  "завершайте проекты и подтверждайте навыки": ["complete projects and get your skills verified", "loyihalarni yakunlang va ko‘nikmalaringizni tasdiqlating"],
+  "Пройдите «Тест профессии», чтобы узнать подходящее направление": ["Take the career test to find a suitable direction", "Mos yo‘nalishni topish uchun kasb testini bajaring"],
+  "Ваше направление": ["Your career direction", "Sizga mos yo‘nalish"],
+  "Текущие задания": ["Current tasks", "Joriy vazifalar"],
+  "Нет активных заданий. Откройте «Найти работу».": ["No active tasks. Open Find work.", "Faol vazifalar yo‘q. Ish topish bo‘limini oching."],
+  "Последние достижения": ["Recent achievements", "So‘nggi yutuqlar"],
+  "Достижений пока нет": ["No achievements yet", "Hozircha yutuqlar yo‘q"],
+  "Поиск по названию, компании, навыку": ["Search by title, company or skill", "Nom, kompaniya yoki ko‘nikma bo‘yicha qidiring"],
+  "Все": ["All", "Barchasi"],
+  "Ничего не найдено": ["Nothing found", "Hech narsa topilmadi"],
+  "К списку": ["Back to list", "Ro‘yxatga qaytish"],
+  "Откликнуться": ["Apply", "Ariza yuborish"],
+  "Вы уже откликнулись": ["Already applied", "Ariza yuborilgan"],
+  "Отклик отправлен работодателю": ["Application sent to the employer", "Ariza ish beruvchiga yuborildi"],
+  "Навыки": ["Skills", "Ko‘nikmalar"],
+  "Подтверждённые навыки": ["Verified skills", "Tasdiqlangan ko‘nikmalar"],
+  "Навыки пока не подтверждены": ["No verified skills yet", "Ko‘nikmalar hali tasdiqlanmagan"],
+  "Пока нет подтверждённых навыков": ["No verified skills yet", "Hali tasdiqlangan ko‘nikmalar yo‘q"],
+  "Навык становится подтверждённым после проверки работы работодателем": ["An employer verifies the skill after reviewing your work", "Ish beruvchi ishni ko‘rib chiqib ko‘nikmani tasdiqlaydi"],
+  "Новый навык": ["New skill", "Yangi ko‘nikma"],
+  "Введите название навыка": ["Enter the skill name", "Ko‘nikma nomini kiriting"],
+  "Добавить": ["Add", "Qo‘shish"],
+  "Профиль сохранён": ["Profile saved", "Profil saqlandi"],
+  "Фото профиля": ["Profile photo", "Profil rasmi"],
+  "Фото обновлено": ["Photo updated", "Rasm yangilandi"],
+  "Сбросить демо-данные": ["Reset demo data", "Demo ma’lumotlarini tiklash"],
+  "Демо-данные сброшены": ["Demo data reset", "Demo ma’lumotlari tiklandi"],
+  "Завершённые проекты": ["Completed projects", "Yakunlangan loyihalar"],
+  "Пока нет завершённых проектов": ["No completed projects yet", "Hali yakunlangan loyihalar yo‘q"],
+  "Нет завершённых проектов": ["No completed projects", "Yakunlangan loyihalar yo‘q"],
+  "Сертификаты и достижения": ["Certificates and achievements", "Sertifikatlar va yutuqlar"],
+  "Появятся после завершения проектов": ["Appear after completing projects", "Loyihalar yakunlangach ko‘rinadi"],
+  "Отзывы работодателей": ["Employer feedback", "Ish beruvchilar fikrlari"],
+  "Пока нет отзывов": ["No feedback yet", "Hali fikrlar yo‘q"],
+  "Скачать портфолио в PDF": ["Download portfolio as PDF", "Portfolioni PDF shaklida yuklab olish"],
+  "Добавить проект": ["Add project", "Loyiha qo‘shish"],
+  "Новый проект": ["New project", "Yangi loyiha"],
+  "Отклики": ["Applications", "Arizalar"],
+  "Отклики студентов": ["Student applications", "Talabalar arizalari"],
+  "Откликов пока нет": ["No applications yet", "Hali arizalar yo‘q"],
+  "Откликов": ["Applications", "Arizalar"],
+  "На проверке": ["Under review", "Tekshiruvda"],
+  "Нет работ на проверке": ["No submissions under review", "Tekshiruvda ishlar yo‘q"],
+  "Название": ["Title", "Nomi"],
+  "Компания": ["Company", "Kompaniya"],
+  "Категория": ["Category", "Toifa"],
+  "Описание": ["Description", "Tavsif"],
+  "Условия": ["Terms", "Shartlar"],
+  "Срок, дней": ["Deadline in days", "Muddat, kun"],
+  "Срок": ["Deadline", "Muddat"],
+  "срок": ["due in", "muddat"],
+  "Принять": ["Accept", "Qabul qilish"],
+  "Отклонить": ["Decline", "Rad etish"],
+  "Отклонено": ["Declined", "Rad etildi"],
+  "Отклик отклонён": ["Application declined", "Ariza rad etildi"],
+  "Студент принят в проект": ["Student accepted for the project", "Talaba loyihaga qabul qilindi"],
+  "Отзыв о работе": ["Feedback on the work", "Ish bo‘yicha fikr"],
+  "Комментарий": ["Comment", "Izoh"],
+  "Оценка": ["Rating", "Baho"],
+  "Подтвердить навыки и завершить": ["Verify skills and complete", "Ko‘nikmalarni tasdiqlash va yakunlash"],
+  "Проект завершён, навыки подтверждены": ["Project complete, skills verified", "Loyiha yakunlandi, ko‘nikmalar tasdiqlandi"],
+  "Проект опубликован": ["Project published", "Loyiha e’lon qilindi"],
+  "Профиль компании": ["Company profile", "Kompaniya profili"],
+  "Настройки сохранены": ["Settings saved", "Sozlamalar saqlandi"],
+  "Отчёты": ["Reports", "Hisobotlar"],
+  "Отчёт по практике": ["Internship report", "Amaliyot hisoboti"],
+  "Студенты платформы": ["Students on the platform", "Platformadagi talabalar"],
+  "Зарегистрировано студентов": ["Registered students", "Ro‘yxatdan o‘tgan talabalar"],
+  "Завершено проектов": ["Completed projects", "Yakunlangan loyihalar"],
+  "Студентов с подтверждённым опытом": ["Students with verified experience", "Tajribasi tasdiqlangan talabalar"],
+  "Самое востребованное направление": ["Most in-demand field", "Eng talabgir yo‘nalish"],
+  "Самый частый навык": ["Most common skill", "Eng keng tarqalgan ko‘nikma"],
+  "Самые распространённые навыки": ["Most common skills", "Eng keng tarqalgan ko‘nikmalar"],
+  "Востребованные направления у работодателей": ["Fields in demand among employers", "Ish beruvchilar izlayotgan yo‘nalishlar"],
+  "Проекты компаний": ["Company projects", "Kompaniyalar loyihalari"],
+  "Скачать отчёт в PDF": ["Download report as PDF", "Hisobotni PDF shaklida yuklab olish"],
+  "Часть данных демонстрационная": ["Some data is for demonstration", "Ma’lumotlarning bir qismi namuna uchun"],
+  "Часть чисел демонстрационная, остальные считаются по действиям на платформе": ["Some figures are examples; the rest reflect activity on the platform", "Ba’zi raqamlar namuna uchun, qolganlari platformadagi faoliyat asosida hisoblanadi"],
+  "Всего в демо-данных": ["Total in demo data", "Demo ma’lumotlarida jami"],
+  "Экономика": ["Economics", "Iqtisodiyot"],
+  "Дизайн": ["Design", "Dizayn"],
+  "Менеджмент": ["Management", "Menejment"],
+  "Финансы": ["Finance", "Moliya"],
+  "Маркетинг": ["Marketing", "Marketing"],
+  "Другое": ["Other", "Boshqa"],
+  "Оплачиваемое": ["Paid", "Haq to‘lanadi"],
+  "Неоплачиваемое": ["Unpaid", "Haq to‘lanmaydi"],
+  "Учебное": ["Educational", "O‘quv vazifasi"],
+  "дн.": ["days", "kun"],
+  "ч": ["h", "soat"],
+  "около": ["about", "taxminan"],
+  "проектов": ["projects", "loyiha"],
+  "проекта": ["projects", "loyiha"],
+  "навыков подтверждено": ["verified skills", "tasdiqlangan ko‘nikma"],
+  "в работе": ["in progress", "jarayonda"],
+  "завершено": ["completed", "yakunlangan"],
+  "Завершено": ["Completed", "Yakunlangan"],
+  "откликов": ["applications", "ariza"],
+  "студентов": ["students", "talaba"],
+  "компаний": ["companies", "kompaniya"],
+  "проектов завершено": ["projects completed", "loyiha yakunlangan"],
+  "с подтверждённым опытом": ["with verified experience", "tajribasi tasdiqlangan"],
+  "Career Profile Test": ["Career profile test", "Kasbiy profil testi"],
+  "Career Match": ["Career match", "Kasbiy moslik"],
+  "Начать тест": ["Start test", "Testni boshlash"],
+  "Назад": ["Back", "Orqaga"],
+  "Продолжить": ["Continue", "Davom etish"],
+  "Показать результат": ["Show result", "Natijani ko‘rish"],
+  "Пройти заново": ["Retake test", "Qayta topshirish"],
+  "Шаг": ["Step", "Qadam"],
+  "из 5": ["of 5", "/ 5"],
+  "Можно выбрать несколько вариантов": ["Select all that apply", "Bir nechta javobni tanlash mumkin"],
+  "Информация о студенте": ["Student information", "Talaba haqida"],
+  "Свободное время и график": ["Availability and schedule", "Bo‘sh vaqt va jadval"],
+  "Навыки и способности": ["Skills and abilities", "Ko‘nikma va qobiliyatlar"],
+  "Личность и рабочий характер": ["Personality and work style", "Shaxsiyat va ish uslubi"],
+  "Карьерные предпочтения": ["Career preferences", "Kasbiy afzalliklar"],
+  "Твой профиль готов": ["Your profile is ready", "Profilingiz tayyor"],
+  "совпадение с твоими интересами и навыками": ["match with your interests and skills", "qiziqish va ko‘nikmalaringizga moslik"],
+  "Почему тебе подходит эта профессия": ["Why this career suits you", "Bu kasb nega sizga mos"],
+  "Свободные дни": ["Available days", "Bo‘sh kunlar"],
+  "Загрузка": ["Workload", "Ish yuklamasi"],
+  "Топ-3 подходящих профессии": ["Top 3 career matches", "Eng mos 3 kasb"],
+  "Остальные": ["Other matches", "Boshqa kasblar"],
+  "Твои следующие шаги": ["Your next steps", "Keyingi qadamlaringiz"],
+  "Микро-задачи под твой профиль и график": ["Short tasks for your profile and schedule", "Profilingiz va jadvalingizga mos qisqa vazifalar"],
+  "Пройти тест по направлению": ["Take a test in", "Yo‘nalish bo‘yicha testdan o‘ting"],
+  "Выполнить первый практический проект": ["Complete your first practical project", "Ilk amaliy loyihangizni bajaring"],
+  "Добавить результат в Skill Passport": ["Add the result to your skills passport", "Natijani ko‘nikmalar pasportiga qo‘shing"],
+  "Найти подходящую стажировку": ["Find a suitable internship", "Mos amaliyot toping"],
+  "не указано": ["not specified", "ko‘rsatilmagan"],
+  "в день": ["per day", "kuniga"],
+  "в неделю": ["per week", "haftasiga"],
+  "На каком курсе ты учишься?": ["What year are you in?", "Nechanchi bosqichda o‘qiysiz?"],
+  "1 курс": ["Year 1", "1-bosqich"],
+  "2 курс": ["Year 2", "2-bosqich"],
+  "3 курс": ["Year 3", "3-bosqich"],
+  "4 курс": ["Year 4", "4-bosqich"],
+  "Выпускник": ["Graduate", "Bitiruvchi"],
+  "На каком факультете или специальности ты обучаешься?": ["What is your field of study?", "Qaysi fakultet yoki mutaxassislikda o‘qiysiz?"],
+  "Юриспруденция": ["Law", "Huquqshunoslik"],
+  "Какую сферу ты рассматриваешь для будущей работы?": ["What field would you like to work in?", "Kelajakda qaysi sohada ishlamoqchisiz?"],
+  "IT и технологии": ["IT and technology", "IT va texnologiyalar"],
+  "Бизнес и предпринимательство": ["Business and entrepreneurship", "Biznes va tadbirkorlik"],
+  "Финансы и экономика": ["Finance and economics", "Moliya va iqtisodiyot"],
+  "Маркетинг и реклама": ["Marketing and advertising", "Marketing va reklama"],
+  "Дизайн и творчество": ["Design and creativity", "Dizayn va ijod"],
+  "Образование": ["Education", "Ta’lim"],
+  "Медицина": ["Medicine", "Tibbiyot"],
+  "Пока не определился(-ась)": ["Still deciding", "Hali qaror qilmaganman"],
+  "В каком формате ты предпочитаешь работать?": ["What work arrangement do you prefer?", "Qaysi ish shaklini afzal ko‘rasiz?"],
+  "Удалённо": ["Remote", "Masofadan"],
+  "В офисе": ["In the office", "Ofisda"],
+  "Гибридно": ["Hybrid", "Gibrid"],
+  "Без разницы": ["No preference", "Farqi yo‘q"],
+  "В какие дни ты свободен(-на) для работы?": ["Which days can you work?", "Qaysi kunlari ishlay olasiz?"],
+  "Пн": ["Mon", "Du"],
+  "Вт": ["Tue", "Se"],
+  "Ср": ["Wed", "Chor"],
+  "Чт": ["Thu", "Pay"],
+  "Пт": ["Fri", "Ju"],
+  "Сб": ["Sat", "Sha"],
+  "Вс": ["Sun", "Yak"],
+  "В какое время тебе удобнее работать?": ["What time do you prefer to work?", "Qaysi vaqtda ishlash sizga qulay?"],
+  "Утром": ["Morning", "Ertalab"],
+  "Днём": ["Afternoon", "Kunduzi"],
+  "Вечером": ["Evening", "Kechqurun"],
+  "Ночью": ["Night", "Tunda"],
+  "График не важен": ["Any time", "Vaqtning farqi yo‘q"],
+  "Сколько часов в день ты готов(-а) уделять работе?": ["How many hours can you work per day?", "Kuniga necha soat ishlay olasiz?"],
+  "часа": ["hours", "soat"],
+  "часов": ["hours", "soat"],
+  "Более": ["More than", "Dan ortiq"],
+  "Более 6 часов": ["More than 6 hours", "6 soatdan ortiq"],
+  "Сколько дней в неделю ты готов(-а) работать?": ["How many days can you work each week?", "Haftasiga necha kun ishlay olasiz?"],
+  "дня": ["days", "kun"],
+  "дней": ["days", "kun"],
+  "Что для тебя сейчас наиболее важно?": ["What matters most to you right now?", "Hozir siz uchun eng muhimi nima?"],
+  "Получить первый опыт": ["Gain initial experience", "Ilk tajriba orttirish"],
+  "Заработать деньги": ["Earn money", "Pul topish"],
+  "Получить профессиональные навыки": ["Build professional skills", "Kasbiy ko‘nikmalarni o‘rganish"],
+  "Найти стажировку": ["Find an internship", "Amaliyot topish"],
+  "Подготовиться к будущей карьере": ["Prepare for my future career", "Kelajakdagi kasbimga tayyorlanish"],
+  "Всё перечисленное": ["All of the above", "Barchasi"],
+  "Какие навыки у тебя уже есть?": ["What skills do you already have?", "Hozir qanday ko‘nikmalaringiz bor?"],
+  "Программирование": ["Programming", "Dasturlash"],
+  "Графический дизайн": ["Graphic design", "Grafik dizayn"],
+  "Видеомонтаж": ["Video editing", "Video montaj"],
+  "Социальные сети": ["Social media", "Ijtimoiy tarmoqlar"],
+  "Копирайтинг": ["Copywriting", "Kopirayting"],
+  "Анализ данных": ["Data analysis", "Ma’lumotlar tahlili"],
+  "Продажи": ["Sales", "Savdo"],
+  "Организация мероприятий": ["Event planning", "Tadbirlarni tashkil qilish"],
+  "Как ты оцениваешь свои компьютерные навыки?": ["How would you rate your computer skills?", "Kompyuter ko‘nikmalaringizni qanday baholaysiz?"],
+  "Начальный уровень": ["Beginner", "Boshlang‘ich daraja"],
+  "Средний уровень": ["Intermediate", "O‘rta daraja"],
+  "Продвинутый уровень": ["Advanced", "Yuqori daraja"],
+  "Какими языками ты владеешь?": ["What languages do you speak?", "Qaysi tillarni bilasiz?"],
+  "Английский": ["English", "Ingliz tili"],
+  "Русский": ["Russian", "Rus tili"],
+  "Узбекский": ["Uzbek", "O‘zbek tili"],
+  "Другие языки": ["Other languages", "Boshqa tillar"],
+  "Что у тебя получается лучше всего?": ["What are you best at?", "Nimani eng yaxshi bajarasiz?"],
+  "Работать с цифрами и информацией": ["Working with numbers and information", "Raqamlar va ma’lumot bilan ishlash"],
+  "Общаться с людьми": ["Talking to people", "Odamlar bilan muloqot qilish"],
+  "Создавать что-то новое": ["Creating something new", "Yangi narsa yaratish"],
+  "Решать сложные задачи": ["Solving difficult problems", "Murakkab masalalarni yechish"],
+  "Организовывать работу": ["Organising work", "Ishni tashkil qilish"],
+  "Объяснять и обучать других": ["Explaining and teaching others", "Boshqalarga tushuntirish va o‘rgatish"],
+  "Есть ли у тебя опыт проектов, конкурсов или волонтёрства?": ["Have you done projects, entered competitions or volunteered?", "Loyihalar, tanlovlar yoki ko‘ngilli ishlarda qatnashganmisiz?"],
+  "Да, участвовал(-а) в нескольких проектах": ["Yes, I have worked on several projects", "Ha, bir nechta loyihada qatnashganman"],
+  "Да, был опыт волонтёрства": ["Yes, I have volunteered", "Ha, ko‘ngilli bo‘lib ishlaganman"],
+  "Только университетские проекты": ["University projects only", "Faqat universitet loyihalarida"],
+  "Нет, пока нет опыта": ["No experience yet", "Hali tajribam yo‘q"],
+  "Какой тип работы тебе больше нравится?": ["How do you prefer to work?", "Qanday ishlashni afzal ko‘rasiz?"],
+  "Индивидуальная работа": ["Working independently", "Mustaqil ishlash"],
+  "Работа в команде": ["Working in a team", "Jamoada ishlash"],
+  "Сочетание обоих": ["A mix of both", "Ikkalasini birlashtirish"],
+  "Как ты обычно решаешь сложные задачи?": ["How do you usually solve difficult problems?", "Murakkab masalalarni odatda qanday yechasiz?"],
+  "Анализирую информацию и ищу логику": ["I analyse information and look for patterns", "Ma’lumotni tahlil qilib, qonuniyatlarni izlayman"],
+  "Обращаюсь за советом": ["I ask for advice", "Maslahat so‘rayman"],
+  "Пробую разные решения": ["I try different solutions", "Turli yechimlarni sinab ko‘raman"],
+  "Сначала составляю подробный план": ["I make a detailed plan first", "Avval batafsil reja tuzaman"],
+  "Что тебе ближе?": ["Which feels most natural to you?", "Qaysi biri sizga yaqin?"],
+  "Точность, цифры и расчёты": ["Precision, numbers and calculations", "Aniqlik, raqamlar va hisob-kitoblar"],
+  "Общение и взаимодействие с людьми": ["Communication and working with people", "Odamlar bilan muloqot va hamkorlik"],
+  "Творчество и новые идеи": ["Creativity and new ideas", "Ijod va yangi g‘oyalar"],
+  "Технологии и исследования": ["Technology and research", "Texnologiyalar va tadqiqot"],
+  "Управление и организация": ["Management and organisation", "Boshqaruv va tashkilotchilik"],
+  "Как ты относишься к новым и незнакомым задачам?": ["How do you approach unfamiliar tasks?", "Yangi va notanish vazifalarga qanday yondashasiz?"],
+  "Люблю пробовать новое": ["I like trying new things", "Yangiliklarni sinab ko‘rishni yoqtiraman"],
+  "Сначала изучаю информацию": ["I do some research first", "Avval ma’lumotlarni o‘rganaman"],
+  "Предпочитаю знакомые задачи": ["I prefer familiar tasks", "Tanish vazifalarni afzal ko‘raman"],
+  "Мне комфортно с наставником": ["I prefer working with a mentor", "Ustoz bilan ishlash menga qulay"],
+  "Какую роль ты чаще занимаешь в команде?": ["What role do you usually take in a team?", "Jamoada ko‘pincha qaysi rolni bajarasiz?"],
+  "Лидер и организатор": ["Leader and organiser", "Yetakchi va tashkilotchi"],
+  "Аналитик": ["Analyst", "Tahlilchi"],
+  "Генератор идей": ["Idea generator", "G‘oyalar muallifi"],
+  "Исполнитель": ["Implementer", "Ijrochi"],
+  "Коммуникатор": ["Communicator", "Muloqotchi"],
+  "Как ты относишься к дедлайнам?": ["How do you handle deadlines?", "Muddatlarga qanday amal qilasiz?"],
+  "Заканчиваю заранее": ["I finish early", "Oldindan tugataman"],
+  "Обычно успеваю вовремя": ["I usually finish on time", "Odatda o‘z vaqtida tugataman"],
+  "Лучше работаю под давлением": ["I work better under pressure", "Bosim ostida yaxshiroq ishlayman"],
+  "Иногда бывают трудности": ["I sometimes struggle", "Ba’zan qiynalaman"],
+  "Какая рабочая среда тебе больше нравится?": ["What kind of work environment do you prefer?", "Qanday ish muhitini afzal ko‘rasiz?"],
+  "Спокойная и организованная": ["Calm and organised", "Sokin va tartibli"],
+  "Активная и динамичная": ["Active and fast-paced", "Faol va jadal"],
+  "Творческая и свободная": ["Creative and flexible", "Ijodiy va erkin"],
+  "Структурированная, с чёткими задачами": ["Structured, with clear tasks", "Tartibli, aniq vazifalar bilan"],
+  "Что для тебя важнее всего в будущей работе?": ["What matters most in your future job?", "Kelajakdagi ishingizda eng muhimi nima?"],
+  "Высокая зарплата": ["High pay", "Yuqori maosh"],
+  "Карьерный рост": ["Career advancement", "Kasbiy o‘sish"],
+  "Стабильность": ["Stability", "Barqarorlik"],
+  "Возможность развиваться": ["Room to grow", "Rivojlanish imkoniyati"],
+  "Интересные задачи": ["Interesting tasks", "Qiziqarli vazifalar"],
+  "Гибкий график": ["Flexible schedule", "Moslashuvchan jadval"],
+  "Какую задачу ты бы выбрал(-а)?": ["Which task would you choose?", "Qaysi vazifani tanlagan bo‘lardingiz?"],
+  "Разработать бизнес-стратегию компании": ["Develop a business strategy", "Kompaniya biznes strategiyasini ishlab chiqish"],
+  "Создать рекламную кампанию": ["Create an advertising campaign", "Reklama kampaniyasini yaratish"],
+  "Проанализировать финансовые данные": ["Analyse financial data", "Moliyaviy ma’lumotlarni tahlil qilish"],
+  "Разработать сайт или приложение": ["Build a site or app", "Sayt yoki ilova ishlab chiqish"],
+  "Создать визуальный дизайн": ["Create a visual design", "Vizual dizayn yaratish"],
+  "Организовать работу команды": ["Organise a team’s work", "Jamoa ishini tashkil etish"],
+  "Готов(-а) ли ты выполнять практические задания ради опыта?": ["Would you take on practical tasks to gain experience?", "Tajriba uchun amaliy vazifalarni bajarishga tayyormisiz?"],
+  "Да, с удовольствием": ["Yes, gladly", "Ha, bajonidil"],
+  "Да, если задания оплачиваются": ["Yes, if they are paid", "Ha, haq to‘lansa"],
+  "Да, если есть наставник": ["Yes, with a mentor", "Ha, ustoz bo‘lsa"],
+  "Пока не уверен(-а)": ["Still unsure", "Hali ishonchim komil emas"],
+  "В какой сфере хотел(-а) бы работать через три года?": ["What field would you like to work in three years from now?", "Uch yildan keyin qaysi sohada ishlamoqchisiz?"],
+  "IT и программирование": ["IT and software development", "IT va dasturlash"],
+  "Финансы и банковское дело": ["Finance and banking", "Moliya va bank ishi"],
+  "Маркетинг и PR": ["Marketing and PR", "Marketing va PR"],
+  "Бизнес и менеджмент": ["Business and management", "Biznes va menejment"],
+  "Аналитика и исследования": ["Analytics and research", "Tahlil va tadqiqot"],
+  "HR и управление персоналом": ["HR and people management", "HR va xodimlarni boshqarish"],
+  "Пока не знаю": ["I don’t know yet", "Hali bilmayman"],
+  "Вам интересны технологии и решение сложных задач": ["You enjoy technology and solving complex problems", "Texnologiyalar va murakkab masalalarni yechish sizni qiziqtiradi"],
+  "Вам интересны технологии и исследования": ["You are interested in technology and research", "Texnologiyalar va tadqiqot sizni qiziqtiradi"],
+  "Вы любите решать сложные логические задачи": ["You enjoy solving complex logic problems", "Murakkab mantiqiy masalalarni yechishni yoqtirasiz"],
+  "Вам комфортно работать самостоятельно и сосредоточенно": ["You are comfortable working independently and staying focused", "Mustaqil va diqqat bilan ishlash sizga qulay"],
+  "У вас есть тяга к созданию сайтов и приложений": ["You are drawn to building websites and apps", "Saytlar va ilovalar yaratishga qiziqasiz"],
+  "У вас сильное визуальное мышление и тяга к творчеству": ["You think visually and enjoy creative work", "Vizual fikrlashingiz kuchli va ijodga qiziqasiz"],
+  "Вам нравится создавать что-то новое": ["You enjoy creating new things", "Yangi narsalar yaratishni yoqtirasiz"],
+  "Вы цените творческую и свободную среду": ["You value a creative and flexible environment", "Ijodiy va erkin muhitni qadrlaysiz"],
+  "У вас есть навыки в графике или монтаже": ["You have skills in graphics or video editing", "Grafika yoki video montaj ko‘nikmalaringiz bor"],
+  "Вам ближе идеи и образы, чем рутина": ["You prefer ideas and visuals to routine tasks", "G‘oyalar va tasvirlarni bir xil ishlardan afzal ko‘rasiz"],
+  "Вы умеете придумывать идеи и доносить их до людей": ["You generate ideas and communicate them clearly", "G‘oyalar topib, ularni odamlarga yetkaza olasiz"],
+  "Вам нравится общаться с людьми": ["You enjoy talking to people", "Odamlar bilan muloqot qilishni yoqtirasiz"],
+  "Вы проявляете творческий подход": ["You take a creative approach", "Ijodiy yondashasiz"],
+  "Вам интересны бизнес и реклама": ["You are interested in business and advertising", "Biznes va reklama sizni qiziqtiradi"],
+  "Вы умеете работать в команде": ["You work well in a team", "Jamoada samarali ishlaysiz"],
+  "Вы любите находить закономерности и опираться на факты": ["You enjoy spotting patterns and working from evidence", "Qonuniyatlarni topish va dalillarga tayanishni yoqtirasiz"],
+  "Вы любите работать с цифрами и информацией": ["You enjoy working with numbers and information", "Raqamlar va ma’lumot bilan ishlashni yoqtirasiz"],
+  "Вы решаете задачи через анализ и логику": ["You solve problems through analysis and logic", "Masalalarni tahlil va mantiq bilan hal qilasiz"],
+  "Вам важны детали и точность": ["You care about detail and accuracy", "Tafsilotlar va aniqlik siz uchun muhim"],
+  "Вам интересны бизнес-процессы и исследования": ["You are interested in business processes and research", "Biznes jarayonlari va tadqiqot sizni qiziqtiradi"],
+  "Вы организуете людей и доводите дела до результата": ["You organise people and see work through to completion", "Odamlarni birlashtirasiz va ishni oxiriga yetkazasiz"],
+  "Вам нравится организовывать работу": ["You enjoy organising work", "Ishni tashkil qilishni yoqtirasiz"],
+  "Вы часто берёте на себя роль лидера": ["You often take the lead", "Ko‘pincha yetakchilikni o‘z zimmangizga olasiz"],
+  "Вы привыкли заранее планировать задачи": ["You plan tasks in advance", "Vazifalarni oldindan rejalashtirasiz"],
+  "Вам интересны управление и командная работа": ["You are interested in management and teamwork", "Boshqaruv va jamoaviy ishga qiziqasiz"],
+  "Вы эмпатичны, общительны и умеете выстраивать отношения": ["You are empathetic, sociable and good at building relationships", "Odamlarni tushunasiz, kirishimlisiz va munosabatlar o‘rnata olasiz"],
+  "Вам легко общаться и помогать людям": ["You find it easy to talk to and help others", "Odamlar bilan muloqot qilish va yordam berish sizga oson"],
+  "Вы умеете объяснять и обучать других": ["You can explain things and teach others", "Tushuntirish va o‘rgatishni bilasiz"],
+  "Вы хорошо чувствуете команду": ["You understand how a team works together", "Jamoa kayfiyatini yaxshi tushunasiz"],
+  "Вам интересны люди и развитие персонала": ["You are interested in people and staff development", "Odamlar va xodimlarni rivojlantirish sizni qiziqtiradi"],
+  "Вам близки точность, расчёты и финансовое мышление": ["You are comfortable with precision, calculations and financial thinking", "Aniqlik, hisob-kitob va moliyaviy fikrlash sizga yaqin"],
+  "Вам нравятся цифры и расчёты": ["You enjoy numbers and calculations", "Raqamlar va hisob-kitoblarni yoqtirasiz"],
+  "Вы цените стабильность и ясные правила": ["You value stability and clear rules", "Barqarorlik va aniq qoidalarni qadrlaysiz"],
+  "Вас интересуют финансы и экономика": ["You are interested in finance and economics", "Moliya va iqtisodiyotga qiziqasiz"],
+  "Вы внимательны к деталям": ["You pay attention to detail", "Tafsilotlarga e’tibor berasiz"],
+  "вопросов в 5 разделах: о тебе, свободном времени, навыках, характере и карьерных целях. В конце ты получишь топ-3 профессии с объяснением и реальные микро-задачи.": ["questions in 5 sections about you, availability, skills, work style and goals. Get your top 3 career matches with explanations and real tasks.", "savol 5 bo‘limga ajratilgan: o‘zingiz, bo‘sh vaqtingiz, ko‘nikmalaringiz, ish uslubingiz va maqsadlaringiz. Yakunda sizga mos 3 kasb, izohlar va haqiqiy vazifalar ko‘rsatiladi."],
+  "Адаптивность": ["Responsive design", "Moslashuvchan dizayn"],
+  "Коммуникация": ["Communication", "Muloqot"],
+  "Композиция": ["Composition", "Kompozitsiya"],
+  "Планирование": ["Planning", "Rejalashtirish"],
+  "Внимательность": ["Attention to detail", "E’tiborlilik"],
+  "Финансовый анализ": ["Financial analysis", "Moliyaviy tahlil"],
+  "Студент (демо)": ["Student (demo)", "Talaba (demo)"],
+  "Ташкентский университет": ["Tashkent University", "Toshkent universiteti"],
+  "Экономический университет": ["University of Economics", "Iqtisodiyot universiteti"],
+  "Технический университет": ["Technical University", "Texnika universiteti"],
+  "Институт дизайна": ["Design Institute", "Dizayn instituti"],
+  "Моя компания": ["My company", "Kompaniyam"],
+  "Представитель": ["Representative", "Vakil"],
+  "Студия «Пиксель»": ["Pixel Studio", "Piksel studiyasi"],
+  "ИТ-компания «Вектор»": ["Vector IT Company", "Vektor IT kompaniyasi"],
+  "Кофейня «Зерно»": ["Zerno Coffee Shop", "Zerno qahvaxonasi"],
+  "Сеть «Магнит+»": ["Magnit+ Retail Chain", "Magnit+ do‘konlar tarmog‘i"],
+  "Стартап «Орбита»": ["Orbita Startup", "Orbita startapi"],
+  "Агентство «Кадры»": ["Kadry Agency", "Kadrlar agentligi"],
+  "Бухгалтерия «Баланс»": ["Balance Accounting", "Balans buxgalteriyasi"],
+  "Баннеры для соцсетей (3 шт.)": ["Social media banners (3)", "Ijtimoiy tarmoqlar uchun bannerlar (3 ta)"],
+  "Вёрстка лендинга по макету": ["Build a landing page from a design", "Maket asosida veb-sahifa yaratish"],
+  "Контент-план на 2 недели": ["Two-week content plan", "Ikki haftalik kontent rejasi"],
+  "Разбор продаж в Excel": ["Sales analysis in Excel", "Excelda savdo tahlili"],
+  "Организация онлайн-встречи": ["Plan an online meeting", "Onlayn uchrashuvni tashkil etish"],
+  "Скрининг 20 резюме": ["Screen 20 résumés", "20 ta rezyumeni saralash"],
+  "Финансовая модель для кофейни": ["Financial model for a coffee shop", "Qahvaxona uchun moliyaviy model"],
+  "Подготовьте три баннера для запуска коллекции: единый стиль, размеры под Instagram и Telegram": ["Create three banners for a collection launch with a consistent look and sizes for Instagram and Telegram", "Kolleksiya taqdimoti uchun Instagram va Telegram o‘lchamlariga mos, bir xil uslubda uchta banner tayyorlang"],
+  "Сверстайте адаптивную страницу по готовому макету без фреймворков": ["Build a responsive page from a design without frameworks", "Tayyor maket bo‘yicha freymvork ishlatmasdan moslashuvchan sahifa yarating"],
+  "Составьте план публикаций для соцсетей кофейни: темы, форматы, время выхода": ["Plan posts for the coffee shop’s social channels, including topics, formats and timing", "Qahvaxonaning ijtimoiy tarmoqlari uchun mavzular, formatlar va e’lon vaqtlarini rejalashtiring"],
+  "Найдите причины падения продаж по выгрузке за квартал и оформите выводы": ["Use quarterly data to identify why sales fell and summarise your findings", "Chorak ma’lumotidan savdo nega pasayganini aniqlang va xulosalarni yozing"],
+  "Спланируйте и проведите онлайн-встречу на 30 человек: повестка, приглашения, итоги": ["Plan and run a 30-person online meeting, including the agenda, invitations and summary", "30 kishilik onlayn uchrashuvni rejalashtirib o‘tkazing, kun tartibi, takliflar va yakunlarni tayyorlang"],
+  "Отберите кандидатов по критериям вакансии и подготовьте короткий отчёт": ["Shortlist candidates against the job criteria and write a brief report", "Vakansiya mezonlari bo‘yicha nomzodlarni saralang va qisqa hisobot yozing"],
+  "Постройте модель доходов и расходов на год с тремя сценариями": ["Build a one-year income and expense model with three scenarios", "Uchta ssenariy asosida bir yillik daromad va xarajat modelini tuzing"],
+  "В процессе выполнения": ["In progress", "Bajarilmoqda"],
+  "Ожидают рассмотрения": ["Awaiting review", "Ko‘rib chiqilishi kutilmoqda"],
+  "На рассмотрении": ["Under consideration", "Ko‘rib chiqilmoqda"],
+  "Завершённые": ["Completed", "Yakunlangan"],
+  "Загрузить заново": ["Upload again", "Qayta yuklash"],
+  "Загрузить работу": ["Upload work", "Ishni yuklash"],
+  "Загружено": ["Uploaded", "Yuklandi"],
+  "Ожидает проверки работодателя": ["Awaiting employer review", "Ish beruvchi tekshiruvi kutilmoqda"],
+  "Завершение подтверждено работодателем": ["Completion verified by the employer", "Ish yakunlangani ish beruvchi tomonidan tasdiqlandi"],
+  "Пусто": ["Empty", "Bo‘sh"],
+  "Подтверждён": ["Verified", "Tasdiqlangan"],
+  "Заявлен": ["Self-reported", "Talaba ko‘rsatgan"],
+  "Нет навыков": ["No skills", "Ko‘nikmalar yo‘q"],
+  "Первый проект выполнен": ["First project completed", "Ilk loyiha yakunlandi"],
+  "Три выполненных проекта": ["Three completed projects", "Uchta yakunlangan loyiha"],
+  "Завершён проект": ["Project completed", "Loyiha yakunlandi"],
+  "Сертификат": ["Certificate", "Sertifikat"],
+  "Работа": ["Submission", "Topshirilgan ish"],
+  "Ждём загрузки работы студентом": ["Waiting for the student to upload their work", "Talaba ishini yuklashi kutilmoqda"],
+  "Завершено, оценка": ["Completed, rating", "Yakunlandi, baho"],
+  "оценка": ["rating", "baho"],
+  "Портфолио": ["Portfolio", "Portfolio"],
+  "Пока нет студентов": ["No students yet", "Hali talabalar yo‘q"],
+  "демо-файл": ["demo file", "demo fayl"],
+  "файл больше 1 МБ, не сохранён": ["file exceeds 1 MB and was not saved", "fayl 1 MB dan katta va saqlanmadi"],
+  "Без комментария": ["No comment", "Izoh yo‘q"],
+  "Отличная работа, всё в срок": ["Excellent work, delivered on time", "A’lo ish, hammasi o‘z vaqtida"],
+  "Не хватает места в хранилище браузера": ["Browser storage is full", "Brauzer xotirasi to‘lgan"],
+  "Сначала выберите файл": ["Choose a file first", "Avval faylni tanlang"],
+  "Имя файла сохранено, сам файл больше 1 МБ и в демо не хранится": ["Filename saved. The demo stores files up to 1 MB", "Fayl nomi saqlandi. Demo 1 MB gacha fayllarni saqlaydi"],
+  "Работа загружена и отправлена на проверку": ["Work uploaded and submitted for review", "Ish yuklandi va tekshiruvga yuborildi"],
+  "Выберите изображение": ["Choose an image", "Rasm tanlang"],
+  "Не удалось открыть изображение": ["Could not open the image", "Rasmni ochib bo‘lmadi"],
+  "Не удалось прочитать файл": ["Could not read the file", "Faylni o‘qib bo‘lmadi"],
+  "Открывается печать: выберите «Сохранить как PDF»": ["In the print dialog, choose Save as PDF", "Chop etish oynasida PDF sifatida saqlashni tanlang"],
+  "Алия К.": ["Aliya K.", "Aliya K."],
+  "Тимур Р.": ["Timur R.", "Timur R."],
+  "Дина С.": ["Dina S.", "Dina S."],
+  "Адаптивный сайт студклуба": ["Responsive student club website", "Talabalar klubi uchun moslashuvchan sayt"],
+  "Форма регистрации с проверкой полей": ["Registration form with validation", "Maydonlarni tekshiradigan ro‘yxatdan o‘tish shakli"],
+  "Каталог книг с фильтрами": ["Filterable book catalogue", "Filtrli kitob katalogi"],
+  "API для списка задач": ["To-do list API", "Vazifalar ro‘yxati uchun API"],
+  "База данных для учебного расписания": ["Class timetable database", "Dars jadvali ma’lumotlar bazasi"],
+  "Скрипт для обработки CSV": ["CSV processing script", "CSV fayllarni qayta ishlash skripti"],
+  "Тесты для корзины интернет-магазина": ["Tests for an online shop’s cart", "Onlayn do‘kon savatini sinash"],
+  "Сайт-портфолио с доступной навигацией": ["Portfolio site with accessible navigation", "Qulay navigatsiyali portfolio sayti"],
+  "Панель погоды с данными из API": ["Weather dashboard using API data", "API ma’lumotli ob-havo paneli"],
+  "Бот для напоминаний о занятиях": ["Class reminder bot", "Darslarni eslatuvchi bot"],
+  "Прототип приложения для библиотеки": ["Library app prototype", "Kutubxona ilovasi prototipi"],
+  "Интервью с пользователями расписания": ["Interviews with timetable users", "Jadval foydalanuvchilari bilan suhbat"],
+  "Навигация для магазина одежды": ["Navigation for a clothing store", "Kiyim do‘koni uchun navigatsiya"],
+  "Дизайн-система для студенческого портала": ["Design system for a student portal", "Talabalar portali dizayn tizimi"],
+  "Редизайн формы оплаты": ["Payment form redesign", "To‘lov shaklini qayta loyihalash"],
+  "Мобильный интерфейс доставки еды": ["Mobile interface for food delivery", "Ovqat yetkazish mobil interfeysi"],
+  "Аудит доступности сайта вуза": ["University site accessibility audit", "Universitet sayti qulayligini tekshirish"],
+  "Юзабилити-тест приложения для записи": ["Usability test for a booking app", "Band qilish ilovasi qulayligini sinash"],
+  "Лендинг для благотворительной акции": ["Landing page for a charity drive", "Xayriya aksiyasi uchun sahifa"],
+  "Онбординг для приложения привычек": ["Onboarding for a habit tracker", "Odatlar ilovasi bilan tanishtirish"],
+  "Контент-план для кофейни": ["Coffee shop content plan", "Qahvaxona uchun kontent rejasi"],
+  "Анализ рекламы конкурентов": ["Competitor advertising analysis", "Raqobatchilar reklamasini tahlil qilish"],
+  "Серия писем для студенческого клуба": ["Student club email series", "Talabalar klubi uchun xatlar turkumi"],
+  "SEO-аудит сайта мастерской": ["SEO audit for a workshop’s website", "Ustaxona sayti uchun SEO auditi"],
+  "Опрос клиентов перед запуском продукта": ["Pre-launch customer survey", "Mahsulot chiqishidan oldin mijozlar so‘rovi"],
+  "Воронка регистрации на вебинар": ["Webinar registration funnel", "Vebinarga yozilish bosqichlari"],
+  "A/B-тест объявлений на учебных данных": ["Ad A/B test using practice data", "O‘quv ma’lumotlari asosida reklama A/B sinovi"],
+  "Медиаплан мероприятия": ["Event media plan", "Tadbir media rejasi"],
+  "Сценарии для коротких видео": ["Scripts for short videos", "Qisqa videolar uchun ssenariylar"],
+  "Отчёт по результатам кампании": ["Campaign performance report", "Kampaniya natijalari hisoboti"],
+  "Карта процесса записи на занятия": ["Class enrolment process map", "Darsga yozilish jarayoni xaritasi"],
+  "Требования к системе бронирования": ["Requirements for a booking system", "Band qilish tizimiga talablar"],
+  "Дашборд продаж магазина": ["Store sales dashboard", "Do‘kon savdosi paneli"],
+  "Анализ причин отмены заказов": ["Analysis of order cancellations", "Buyurtmalar bekor qilinishi sabablarini tahlil qilish"],
+  "Модель данных для службы поддержки": ["Customer support data model", "Yordam xizmati uchun ma’lumotlar modeli"],
+  "Сравнение тарифов доставки": ["Delivery rate comparison", "Yetkazish tariflarini taqqoslash"],
+  "Описание процесса приёма заявок": ["Documentation of the application intake process", "Arizalarni qabul qilish jarayoni tavsifi"],
+  "Метрики удержания для учебного приложения": ["Retention metrics for a learning app", "O‘quv ilovasi uchun foydalanuvchilarni saqlash ko‘rsatkichlari"],
+  "Декомпозиция задач CRM": ["CRM task breakdown", "CRM vazifalarini qismlarga ajratish"],
+  "Оценка времени обслуживания клиентов": ["Customer service time estimate", "Mijozlarga xizmat vaqtini baholash"],
+  "План запуска студенческой конференции": ["Student conference launch plan", "Talabalar konferensiyasini boshlash rejasi"],
+  "Координация команды волонтёров": ["Volunteer team coordination", "Ko‘ngillilar jamoasini muvofiqlashtirish"],
+  "График работ для редизайна сайта": ["Schedule for a website redesign", "Saytni qayta loyihalash jadvali"],
+  "Реестр рисков для хакатона": ["Hackathon risk register", "Hakaton xavflari ro‘yxati"],
+  "Бюджет университетского мероприятия": ["University event budget", "Universitet tadbiri byudjeti"],
+  "Ретроспектива команды учебного проекта": ["Academic project team retrospective", "O‘quv loyihasi jamoasi ishini tahlil qilish"],
+  "План сроков для мобильного прототипа": ["Mobile prototype timeline", "Mobil prototip muddatlari rejasi"],
+  "Канбан-доска для контент-команды": ["Kanban board for a content team", "Kontent jamoasi uchun Kanban doskasi"],
+  "Карта участников благотворительной акции": ["Stakeholder map for a charity drive", "Xayriya aksiyasi ishtirokchilari xaritasi"],
+  "Отчёт о статусе запуска рассылки": ["Email launch status report", "Xatlar jo‘natilishi holati hisoboti"],
+  "Скрининг резюме на стажировку": ["Internship résumé screening", "Amaliyot uchun rezyumelarni saralash"],
+  "Сценарий интервью для волонтёров": ["Volunteer interview script", "Ko‘ngillilar bilan suhbat ssenariysi"],
+  "План адаптации новых участников": ["Onboarding plan for new members", "Yangi a’zolarni moslashtirish rejasi"],
+  "Опрос вовлечённости студкоманды": ["Student team engagement survey", "Talabalar jamoasi faolligi so‘rovi"],
+  "Описание вакансии ассистента": ["Assistant job description", "Assistent vakansiyasi tavsifi"],
+  "Матрица компетенций службы поддержки": ["Skills matrix for a support team", "Yordam xizmati ko‘nikmalari matritsasi"],
+  "Анализ воронки отбора кандидатов": ["Candidate selection funnel analysis", "Nomzodlarni tanlash bosqichlari tahlili"],
+  "Учебный план для наставников": ["Training plan for mentors", "Ustozlar uchun o‘quv rejasi"],
+  "Оценочный лист для собеседований": ["Interview scorecard", "Suhbatlarni baholash varag‘i"],
+  "Чек-лист обратной связи новичкам": ["New starter feedback checklist", "Yangi xodimlarga fikr bildirish ro‘yxati"],
+  "Финансовая модель кофейни": ["Coffee shop financial model", "Qahvaxona moliyaviy modeli"],
+  "Прогноз движения денежных средств": ["Cash flow forecast", "Pul oqimi prognozi"],
+  "Бюджет студенческого проекта": ["Student project budget", "Talabalar loyihasi byudjeti"],
+  "Расчёт точки безубыточности магазина": ["Store break-even calculation", "Do‘konning zararsizlik nuqtasini hisoblash"],
+  "Модель окупаемости оборудования": ["Equipment payback model", "Uskuna xarajatlari qoplanishi modeli"],
+  "Отчёт по отклонениям от бюджета": ["Budget variance report", "Byudjetdan og‘ishlar hisoboti"],
+  "Анализ рентабельности товаров": ["Product profitability analysis", "Mahsulotlar rentabelligini tahlil qilish"],
+  "Оценка ликвидности по учебному балансу": ["Liquidity assessment using a practice balance sheet", "O‘quv balansi asosida likvidlikni baholash"],
+  "Прогноз выручки службы доставки": ["Delivery service revenue forecast", "Yetkazish xizmati tushumi prognozi"],
+  "Сравнение затрат на две бизнес-модели": ["Cost comparison of two business models", "Ikki biznes modeli xarajatlarini taqqoslash"]
+};
+const palettes = {space:'Глубокий космос',sea:'Морской сланец',berry:'Ягодный мусс',olive:'Оливковый мох'};
+const languages = {ru:'Русский',uz:'O‘zbekcha',en:'English'};
+function preference(key){try{return localStorage.getItem('fs_'+key)}catch{return null}}
+const paletteSwatches={
+  space:['#0F1B4D','#2A1A6E','#8B8BFF','#22D3EE'],
+  sea:['#2C4A52','#537072','#8E9B97','#F4EBDB'],
+  berry:['#5E3A4D','#C77486','#F4E1D2'],
+  olive:['#F7F4D5','#839958','#0A3323']
+};
+function setPreference(key,value){
+  if(!Object.hasOwn(key==='palette'?palettes:languages,value))return;
+  try{localStorage.setItem('fs_'+key,value)}catch{}
+  if(key==='palette')document.documentElement.dataset.palette=value;
+  else document.documentElement.lang=value;
+  syncSettings();
+  if(key==='palette')return;
+  translate(document.body);
+  translate(document.head);
+  $('#toast').classList.remove('on');
+  for(const time of document.querySelectorAll('.fs-thread time[datetime]')){
+    time.textContent=new Date(time.dateTime).toLocaleTimeString(value,{hour:'2-digit',minute:'2-digit'});
+  }
+}
+function preferences(){
+  const themes=Object.entries(palettes).map(([id,name])=>{
+    const swatches=paletteSwatches[id].map(color=>`<i style="background:${color}"></i>`).join('');
+    return `<button type="button" class="fs-choice fs-theme" data-palette-choice="${id}" aria-pressed="${document.documentElement.dataset.palette===id}" onclick="setPreference('palette','${id}')"><span class="fs-swatch" aria-hidden="true">${swatches}</span><span>${name}</span></button>`;
+  }).join('');
+  const localeButtons=Object.entries(languages).map(([id,name])=>
+    `<button type="button" class="fs-choice user-text" data-language-choice="${id}" lang="${id}" aria-pressed="${document.documentElement.lang===id}" onclick="setPreference('language','${id}')">${name}</button>`
+  ).join('');
+  return `<div class="fs-settings">
+    <fieldset><legend>Оформление</legend><div class="fs-theme-grid">${themes}</div></fieldset>
+    <fieldset><legend>Язык приложения</legend><div class="fs-language-grid">${localeButtons}</div></fieldset>
+  </div>`;
+}
+function syncSettings(){
+  for(const choice of document.querySelectorAll('[data-palette-choice]')){
+    choice.setAttribute('aria-pressed',choice.dataset.paletteChoice===document.documentElement.dataset.palette);
+  }
+  for(const choice of document.querySelectorAll('[data-language-choice]')){
+    choice.setAttribute('aria-pressed',choice.dataset.languageChoice===document.documentElement.lang);
+  }
+}
+function toggleSettings(open){
+  $('#sp').classList.toggle('on',open);
+  $('#gear').setAttribute('aria-expanded',open);
+  if(open)$('#sp-close').focus();
+  else $('#gear').focus();
+}
+function studentSettings(){
+  const nav=`<div class="c noprint"><div class="row">${[['','Профиль'],['bio','О себе'],['awards','Достижения']].map(([k,v])=>`<button class="chip ${(S.settings||'')===k?'on':''}" onclick="S.settings='${k}';draw()">${v}</button>`).join('')}</div></div>`;
+  if(S.settings==='bio')return nav+`<form class="c" onsubmit="saveBio(event)"><h3>О себе</h3><label>Расскажите о своих интересах, сильных сторонах и целях<textarea class="user-text" id="fs-bio" maxlength="2000" rows="6">${E(DB.prof.about||'')}</textarea></label><button class="btn">Сохранить</button></form>`;
+  if(S.settings==='awards')return nav+awardsPanel();
+  return nav+`<div class="c">${preferences()}</div>`;
+}
+function saveBio(event){
+  event.preventDefault();
+  DB.prof.about=$('#fs-bio').value.trim();
+  save();toast('Профиль сохранён');
+}
+function certificateStore(mode, action){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open('firststep_certificates',1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('files',{keyPath:'id',autoIncrement:true});
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>{
+      const db=request.result, tx=db.transaction('files',mode);
+      const operation=action(tx.objectStore('files'));
+      tx.oncomplete=()=>{db.close();resolve(operation.result)};
+      tx.onabort=()=>{db.close();reject(tx.error)};
+    };
+  });
+}
+function awardsPanel(){
+  setTimeout(()=>renderAwards(),0);
+  return `<div class="c"><h3>Достижения</h3>
+  <form onsubmit="addAward(event)"><label>Название достижения<input id="fs-cert-title" required maxlength="100"></label>
+  <p class="mu">Загруженные достижения видны в демо-портфолио.</p><label>Файл сертификата<input id="fs-cert" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" required></label>
+  <button class="btn">Добавить достижение</button></form><div id="fs-awards" aria-live="polite"></div></div>`;
+}
+function sharedAwards(){
+  setTimeout(()=>renderAwards(false),0);
+  return '<div class="c"><b>Достижения</b><div id="fs-awards" aria-live="polite"></div></div>';
+}
+async function renderAwards(editable=true){
+  const container=$('#fs-awards');
+  if(!container)return;
+  try{
+    const entries=await certificateStore('readonly',store=>store.getAll());
+    container.innerHTML=entries.map(a=>`<div class="fs-message"><b class="user-text">${E(a.title)}</b><p class="mu user-text">${E(a.file.name)}</p><button class="chip" onclick="downloadAward(${a.id})">Скачать</button> ${editable?`<button class="chip" onclick="removeAward(${a.id})">Удалить</button>`:''}</div>`).join('')||'<p class="mu">Пока нет достижений.</p>';
+  }catch{container.textContent='Хранилище сертификатов недоступно'}
+  translate(container);
+}
+async function addAward(event){
+  event.preventDefault();
+  const title=$('#fs-cert-title').value.trim(), file=$('#fs-cert').files[0];
+  if(!title||!file||! /\.(pdf|png|jpe?g|webp)$/i.test(file.name)){toast('Выберите PDF или изображение');return}
+  const button=event.currentTarget.querySelector('button'),form=event.currentTarget;
+  button.disabled=true;
+  try{await certificateStore('readwrite',store=>store.add({title,file}));form.reset();await renderAwards()}
+  catch{toast('Не удалось сохранить файл')}
+  finally{button.disabled=false}
+}
+async function downloadAward(id){
+  try{
+    const entry=await certificateStore('readonly',store=>store.get(id));
+    if(!entry)return;
+    const url=URL.createObjectURL(entry.file),link=document.createElement('a');
+    link.href=url;link.download=entry.file.name;link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch{toast('Не удалось загрузить файл')}
+}
+async function removeAward(id){
+  try{await certificateStore('readwrite',store=>store.delete(id));await renderAwards()}
+  catch{toast('Не удалось удалить файл')}
+}
+function openMessages(id){
+  const role=DB.cur?.role;
+  if(role!=='student'&&role!=='employer')return;
+  if(id!==undefined)S.thread=id;
+  S.tab=role;
+  S.sec[role]='messages';
+  S.cand=0;
+  draw();
+}
+function threads(role){
+  const projects=DB.apps.filter(a=>a.me&&pr(a.pid)).map(a=>{
+    const project=pr(a.pid), partner=role==='student'?project.c:a.who;
+    return {id:a.id,partner,subject:project.t};
+  });
+  return [...projects,{id:0,partner:'Пробный диалог',subject:RN[role==='student'?'employer':'student']}];
+}
+const chatIcon=`<span class="fs-chat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 11.5h.01m3.5 0h.01m3.5 0h.01"/></svg></span>`;
+function chatAvatar(thread){
+  const letters=(thread.partner.match(/\p{L}+/gu)||[]).slice(0,2).map(word=>word[0]).join('').toUpperCase();
+  return thread.id===0?chatIcon:`<span class="fs-chat-avatar" aria-hidden="true">${E(letters)}</span>`;
+}
+function messages(role){
+  const items=threads(role),thread=items.find(item=>item.id===S.thread)||items[0];
+  S.thread=thread.id;
+  const history=DB.messages||[],log=history.filter(m=>m.thread===thread.id);
+  const dialogs=items.map(item=>{
+    const last=history.findLast(m=>m.thread===item.id);
+    return `<button type="button" class="fs-chat-dialog" aria-current="${item.id===thread.id}" onclick="selectChat(${item.id})">${chatAvatar(item)}
+      <span class="fs-chat-dialog-copy"><b>${item.partner}</b><small class="${last?'user-text':''}">${last?E(last.text):item.subject}</small></span></button>`;
+  }).join('');
+  const bubbles=log.map(message=>{
+    const date=new Date(message.time);
+    return `<div class="fs-bubble ${message.role===role?'mine':''}"><div class="fs-bubble-meta"><b>${RN[message.role]}</b>
+      <time datetime="${date.toISOString()}">${date.toLocaleTimeString(document.documentElement.lang,{hour:'2-digit',minute:'2-digit'})}</time></div>
+      <div class="preserve user-text">${E(message.text)}</div></div>`;
+  }).join('');
+  const help=thread.id===0?'Здесь можно попробовать переписку под двумя ролями.':'Задайте вопрос о проекте или уточните детали.';
+  return `<section class="c fs-chat" aria-labelledby="fs-chat-title">
+    <div class="fs-chat-top">${chatIcon}<div><h2 id="fs-chat-title">Сообщения</h2><p class="mu">Демо-переписка доступна между ролями в одном браузере.</p></div></div>
+    <div class="fs-chat-layout">
+      <nav class="fs-chat-dialogs" aria-label="Диалоги">${dialogs}</nav>
+      <div class="fs-chat-pane">
+        <div class="fs-chat-peer">${chatAvatar(thread)}<div class="fs-chat-peer-copy"><b>${thread.partner}</b><p class="mu">${thread.subject}</p></div></div>
+        <div class="fs-thread" id="fs-thread" role="log" aria-label="История сообщений">${bubbles||`<div class="fs-chat-empty">${chatIcon}<b>Начните диалог</b><p class="mu">${help}</p></div>`}</div>
+        <form class="fs-chat-compose" onsubmit="sendMessage(event)">
+          <textarea id="fs-message" rows="1" maxlength="1500" placeholder="Напишите сообщение…" aria-label="Сообщение" onkeydown="chatEnter(event)" required></textarea>
+          <button class="btn" type="submit"><span>Отправить</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Zm0 0L11 13"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </section>`;
+}
+function scrollChat(){
+  const log=$('#fs-thread');
+  if(log)log.scrollTop=log.scrollHeight;
+}
+function selectChat(id){
+  S.thread=id;
+  draw();
+  $('.fs-chat-dialog[aria-current="true"]')?.focus({preventScroll:true});
+}
+function chatEnter(event){
+  if(event.key!=='Enter'||event.shiftKey||event.isComposing)return;
+  event.preventDefault();
+  event.currentTarget.form.requestSubmit();
+}
+function sendMessage(event){
+  event.preventDefault();
+  const value=$('#fs-message').value.trim(),role=DB.cur?.role;
+  if(!value||!['student','employer'].includes(role)||!threads(role).some(t=>t.id===S.thread))return;
+  (DB.messages||=[]).push({thread:S.thread,role,text:value,time:Date.now()});
+  save();draw();$('#fs-message')?.focus({preventScroll:true});
+}
+const resumeExamples={
+  D:[
+    ['Адаптивный сайт студклуба','HTML, CSS'],['Форма регистрации с проверкой полей','JavaScript, HTML'],['Каталог книг с фильтрами','React, JavaScript'],['API для списка задач','Node.js, Express'],['База данных для учебного расписания','SQL, PostgreSQL'],
+    ['Скрипт для обработки CSV','Python, pandas'],['Тесты для корзины интернет-магазина','Playwright, JavaScript'],['Сайт-портфолио с доступной навигацией','CSS, ARIA'],['Панель погоды с данными из API','JavaScript, Fetch'],['Бот для напоминаний о занятиях','Python, Telegram API']
+  ],
+  G:[
+    ['Прототип приложения для библиотеки','Figma, Wireframing'],['Интервью с пользователями расписания','UX Research, FigJam'],['Навигация для магазина одежды','Figma, User Flows'],['Дизайн-система для студенческого портала','Figma, Design Tokens'],['Редизайн формы оплаты','Figma, Accessibility'],
+    ['Мобильный интерфейс доставки еды','Figma, Prototyping'],['Аудит доступности сайта вуза','WCAG, Contrast'],['Юзабилити-тест приложения для записи','Maze, UX Research'],['Лендинг для благотворительной акции','Figma, Visual Design'],['Онбординг для приложения привычек','Figma, Interaction Design']
+  ],
+  M:[
+    ['Контент-план для кофейни','SMM, Google Sheets'],['Анализ рекламы конкурентов','Meta Ad Library, Excel'],['Серия писем для студенческого клуба','Mailchimp, Copywriting'],['SEO-аудит сайта мастерской','Google Search Console, SEO'],['Опрос клиентов перед запуском продукта','Google Forms, Excel'],
+    ['Воронка регистрации на вебинар','Google Analytics, UTM'],['A/B-тест объявлений на учебных данных','Excel, A/B Testing'],['Медиаплан мероприятия','Google Sheets, Media Planning'],['Сценарии для коротких видео','CapCut, Copywriting'],['Отчёт по результатам кампании','Looker Studio, Analytics']
+  ],
+  A:[
+    ['Карта процесса записи на занятия','BPMN, draw.io'],['Требования к системе бронирования','User Stories, Jira'],['Дашборд продаж магазина','SQL, Power BI'],['Анализ причин отмены заказов','Excel, Pivot Tables'],['Модель данных для службы поддержки','ERD, SQL'],
+    ['Сравнение тарифов доставки','Excel, Benchmarking'],['Описание процесса приёма заявок','BPMN, Miro'],['Метрики удержания для учебного приложения','SQL, Cohort Analysis'],['Декомпозиция задач CRM','Jira, Acceptance Criteria'],['Оценка времени обслуживания клиентов','Excel, Process Analysis']
+  ],
+  P:[
+    ['План запуска студенческой конференции','Trello, Scheduling'],['Координация команды волонтёров','Notion, RACI'],['График работ для редизайна сайта','Gantt, Jira'],['Реестр рисков для хакатона','Google Sheets, Risk Management'],['Бюджет университетского мероприятия','Excel, Budgeting'],
+    ['Ретроспектива команды учебного проекта','FigJam, Scrum'],['План сроков для мобильного прототипа','Notion, Milestones'],['Канбан-доска для контент-команды','Trello, Kanban'],['Карта участников благотворительной акции','Miro, Stakeholder Analysis'],['Отчёт о статусе запуска рассылки','Google Docs, Reporting']
+  ],
+  H:[
+    ['Скрининг резюме на стажировку','Excel, Talent Screening'],['Сценарий интервью для волонтёров','Google Docs, Interviewing'],['План адаптации новых участников','Notion, Onboarding'],['Опрос вовлечённости студкоманды','Google Forms, Excel'],['Описание вакансии ассистента','Google Docs, Job Writing'],
+    ['Матрица компетенций службы поддержки','Excel, Skills Mapping'],['Анализ воронки отбора кандидатов','Google Sheets, HR Analytics'],['Учебный план для наставников','Notion, Learning Design'],['Оценочный лист для собеседований','Google Sheets, Structured Interviews'],['Чек-лист обратной связи новичкам','Google Docs, Feedback']
+  ],
+  F:[
+    ['Финансовая модель кофейни','Excel, Scenario Analysis'],['Прогноз движения денежных средств','Excel, Cash Flow'],['Бюджет студенческого проекта','Google Sheets, Budgeting'],['Расчёт точки безубыточности магазина','Excel, Break-even Analysis'],['Модель окупаемости оборудования','Excel, NPV'],
+    ['Отчёт по отклонениям от бюджета','Power BI, Variance Analysis'],['Анализ рентабельности товаров','Excel, Margin Analysis'],['Оценка ликвидности по учебному балансу','Excel, Ratio Analysis'],['Прогноз выручки службы доставки','Google Sheets, Forecasting'],['Сравнение затрат на две бизнес-модели','Excel, Cost Analysis']
+  ]
+};
+const sampleNames=['Aliya Karimova','Timur Rasulov','Dina Saidova','Aziz Umarov','Malika Ismailova','Kamron Rahimov','Madina Tursunova','Sardor Hakimov','Nilufar Usmonova','Jasur Yusupov'];
+const resumeSummaries={
+  D:'Ищу первую стажировку в разработке. Пишу и тестирую код, веду историю изменений в Git.',
+  G:'Проектирую понятные интерфейсы и проверяю решения с пользователями.',
+  M:'Изучаю аудиторию, планирую продвижение и оцениваю результаты по данным.',
+  A:'Описываю требования, изучаю процессы и формулирую выводы для команды.',
+  P:'Разбиваю проект на задачи, согласую сроки и отслеживаю выполнение.',
+  H:'Интересуюсь подбором и адаптацией. Систематизирую информацию о кандидатах.',
+  F:'Строю финансовые модели и объясняю, какие допущения влияют на результат.'
+};
+function resumeCatalog(){
+  const key=S.resumeRole||'D';
+  return `<div class="c"><h3>Примеры резюме</h3><p class="mu">Вымышленные резюме для семи профессий.</p>
+  <label>Профессия<select onchange="S.resumeRole=this.value;draw()">${Object.entries(P).map(([id,p])=>`<option value="${id}" ${key===id?'selected':''}>${p.n}</option>`).join('')}</select></label>
+  ${resumeExamples[key].map(([project,skills],i)=>`<details class="fs-resume"><summary>${sampleNames[i]} · ${project}</summary><p><b>Целевая должность:</b> ${P[key].n}</p><p>${resumeSummaries[key]}</p><p><b>Образование:</b> ${i%2?'3 курс':'4 курс'}</p><p><b>Опыт:</b> ${i%2?'Волонтёрский проект':'Учебный проект'} · ${project}</p><p><b>Навыки:</b> ${skills}</p></details>`).join('')}</div>`;
+}
+function tr(value){
+  const column=document.documentElement.lang==='en'?0:1;
+  if(document.documentElement.lang==='ru')return value;
+  return value.replace(translationPattern,(_,space,key)=>space+translations[key][column]);
+}
+const originalText=new WeakMap();
+const originalAttributes=new WeakMap();
+function translate(root){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+    acceptNode:node=>node.parentElement?.closest('script,style,textarea,.user-text')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT
+  });
+  while(walker.nextNode()){
+    const node=walker.currentNode;
+    if(!originalText.has(node))originalText.set(node,node.nodeValue);
+    const value=tr(originalText.get(node));
+    if(value!==node.nodeValue)node.nodeValue=value;
+  }
+  for(const element of root.querySelectorAll('[placeholder],[title],[aria-label]')){
+    if(!originalAttributes.has(element)){
+      originalAttributes.set(element,['placeholder','title','aria-label'].filter(a=>element.hasAttribute(a)).map(a=>[a,element.getAttribute(a)]));
+    }
+    originalAttributes.get(element).forEach(([key,value])=>element.setAttribute(key,tr(value)));
+  }
+}
+const escapePattern=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const translationPattern=new RegExp('(^|[^\\p{L}\\p{N}])('+Object.keys(translations).sort((a,b)=>b.length-a.length).map(escapePattern).join('|')+')(?![\\p{L}\\p{N}])','gu');
+document.documentElement.lang=Object.hasOwn(languages,preference('language'))?preference('language'):'ru';
+document.documentElement.dataset.palette=Object.hasOwn(palettes,preference('palette'))?preference('palette'):'space';
+$('#gear').setAttribute('aria-controls','sp');
+$('#gear').onclick=()=>toggleSettings(!$('#sp').classList.contains('on'));
+$('#sp').innerHTML=`<div class="fs-settings-header"><h2 id="sp-title">Настройки</h2><button type="button" class="fs-settings-close" id="sp-close" aria-label="Закрыть" title="Закрыть" onclick="toggleSettings(false)">×</button></div>${preferences()}`;
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&$('#sp').classList.contains('on'))toggleSettings(false);
+});
+translate(document.body);
+translate(document.head);
+draw();
+if(DB.cur)$('#ld').remove();
+else loading();
+
+</script>
+</body>
+</html>
